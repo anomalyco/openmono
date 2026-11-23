@@ -48,7 +48,7 @@ The specimen is also the site. A push to `dev` deploys it to dev.openmono.com
 Download `OpenMono-<version>.zip` from the
 [latest release](https://github.com/anomalyco/openmono/releases/latest) and
 unzip it. Use the files in `ttf/` on the desktop. Use the files in `woff2/`
-on the web.
+on the web. `OpenMonoAll-<version>.zip` has all three families.
 
 ### macOS
 
