@@ -384,6 +384,7 @@ names, the ligature rules, the four optional letters and the WOFF2 files.
 | [`fonts/`](fonts/) | The compiled fonts, TTF and WOFF2 |
 | [`specimen/`](specimen/) | The specimen page. It loads the fonts from `fonts/` |
 | [`images/`](images/) | The README images. `images/src/render.sh` makes them again |
+| [`site/`](site/) | The website (SolidStart, run with Bun). In `site/`, `bun install`, then `bun run dev` to run it or `bun run build` to build it into `site/.output`. Both cut the web fonts with `uvx` first |
 | [`FONTLOG.md`](FONTLOG.md) | The design notes and the version history |
 
 To make a release, push a tag such as `v1.000`. The release workflow zips

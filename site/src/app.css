@@ -1,0 +1,925 @@
+/* The OpenMono site. The greys, the logo and the button come from opencode.ai (services/site/src/component/site/site.css). */
+
+:root {
+  color-scheme: light dark;
+
+  --grey-1: light-dark(#fbfbfb, #0c0c0c);
+  --grey-2: light-dark(#ffffff, #161616);
+  --grey-3: light-dark(#f5f5f5, #1a1a1a);
+  --grey-4: light-dark(#eeeeee, #242424);
+  --grey-5: light-dark(#e0e0e0, #2e2e2e);
+  --grey-6: light-dark(#d2d2d2, #4b4b4b);
+  --grey-7: light-dark(#888888, #6a6a6a);
+  --grey-8: light-dark(#6b6b6b, #8f8f8f);
+  --grey-9: light-dark(#5c5c5c, #aeaeae);
+  --grey-10: light-dark(#3a3a3a, #dbdbdb);
+  --grey-11: light-dark(#161616, #fafafa);
+
+  --bg: var(--grey-1);
+  --bg-weak: var(--grey-3);
+  --bg-strong: var(--grey-11);
+  --text-strong: var(--grey-11);
+  --text: var(--grey-9);
+  --text-weak: var(--grey-8);
+  --text-faint: var(--grey-7);
+  --border: var(--grey-5);
+  --border-strong: var(--grey-6);
+  --text-inverted: light-dark(#ffffff, #0c0c0c);
+  --popover-bg: var(--grey-2);
+
+  --logo-inner: light-dark(#d2d2d2, #4b4b4b);
+  --logo-code: light-dark(#1f1f1f, #eeeeee);
+
+  --accent: light-dark(#3b5cf6, #6b8fff);
+  --font: "OpenMono";
+  --mono: var(--font), ui-monospace, monospace;
+
+  --edge: 1.5rem;
+  --page-max: 1440px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  --fs-small: 14px;
+  --fs-body: 15px;
+  --fs-title: 17px;
+  --fs-lead: 18px;
+
+  --nav-menu-ink: var(--text-strong);
+  --nav-menu-weak: var(--text);
+  --nav-menu-popover: var(--popover-bg);
+  --nav-menu-link: var(--accent);
+  --nav-menu-icon: var(--text-weak);
+  --nav-menu-mono: var(--mono);
+}
+
+:root[data-family="nerd"] {
+  --font: "OpenMono Nerd";
+  --accent: light-dark(#2f8a4b, #7fd88f);
+}
+
+:root[data-family="kinky"] {
+  --font: "OpenMono Kinky";
+  --accent: light-dark(#c83d8b, #f64aab);
+}
+
+@media (max-width: 60rem) {
+  :root {
+    --fs-small: 15px;
+    --fs-body: 16px;
+    --fs-title: 18px;
+    --fs-lead: 19px;
+  }
+}
+
+@media (max-width: 40rem) {
+  :root {
+    --edge: 1.25rem;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--text-strong);
+  font-family: var(--mono);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+  font: inherit;
+}
+
+pre,
+code {
+  font-family: inherit;
+}
+
+.skip {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 20;
+  padding: 0.5rem 0.75rem;
+  background: var(--bg-strong);
+  color: var(--text-inverted);
+  translate: 0 -200%;
+}
+
+.skip:focus-visible {
+  translate: 0;
+}
+
+/* The top bar. The logo sits where opencode.ai puts it: its 20×25 mark 25px from the top and the start edge. */
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  height: 75px;
+  padding-inline: calc(var(--edge) + 1px) var(--edge);
+  background: var(--bg);
+}
+
+.top::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: var(--border);
+  opacity: 0;
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .top::after {
+      animation: edge linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 1.5rem;
+    }
+  }
+}
+
+@keyframes edge {
+  to {
+    opacity: 1;
+  }
+}
+
+.logo {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.logo svg {
+  display: block;
+  width: 20px;
+  height: 25px;
+}
+
+.logo [data-slot="inner"] {
+  fill: var(--logo-inner);
+}
+
+.logo [data-slot="code"] {
+  fill: var(--logo-code);
+}
+
+.logo:focus-visible {
+  outline: none;
+}
+
+.logo:focus-visible svg {
+  outline: 1px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.families {
+  display: flex;
+  gap: 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-body);
+  line-height: 20px;
+}
+
+.families a {
+  display: flex;
+  gap: 0.625rem;
+  color: var(--text-weak);
+  transition: color 150ms ease;
+}
+
+.families [data-slot="index"] {
+  color: var(--text-faint);
+  transition: color 150ms ease;
+}
+
+.families a[aria-current="page"],
+.families a[aria-current="page"] [data-slot="index"] {
+  color: var(--text-strong);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .families a:hover,
+  .families a:hover [data-slot="index"] {
+    color: var(--text-strong);
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-inline-start: auto;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.25rem;
+  padding: 0 1rem;
+  border: 0;
+  background: var(--bg-strong);
+  color: var(--text-inverted);
+  font: 500 var(--fs-small) / 1 var(--mono);
+  cursor: pointer;
+  outline: 1px solid transparent;
+  outline-offset: 2px;
+  transition:
+    background-color 150ms ease,
+    outline-color 150ms ease,
+    transform 160ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    background: var(--accent);
+    color: #fff;
+  }
+}
+
+.button:active {
+  transform: scale(0.985);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+.github {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-inline-end: -0.5rem;
+  border-radius: 50%;
+  color: var(--text-strong);
+}
+
+.github svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (max-width: 40rem) {
+  .top {
+    flex-wrap: wrap;
+    row-gap: 0;
+    height: auto;
+    padding-top: 1rem;
+  }
+
+  .families {
+    order: 3;
+    width: 100%;
+    gap: 1.25rem;
+    padding-block: 1rem 0.875rem;
+  }
+
+  .families [data-slot="index"] {
+    display: none;
+  }
+}
+
+/* The page. */
+
+main {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--edge);
+}
+
+section {
+  padding-block: 7rem 0;
+}
+
+@media (max-width: 40rem) {
+  section {
+    padding-block: 4.5rem 0;
+  }
+}
+
+.head {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 38rem;
+  margin-bottom: 3rem;
+}
+
+.head h2 {
+  font-size: var(--fs-title);
+  line-height: 1.3;
+}
+
+.head p {
+  color: var(--text);
+}
+
+.head code,
+.copy code {
+  color: var(--text-strong);
+}
+
+/* The hero: the name on its metric lines. The lines run the full width of the window. */
+
+.hero {
+  padding-block: clamp(3rem, 9vw, 8rem) 0;
+}
+
+.hero svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.hero text {
+  fill: var(--text-strong);
+  font-family: var(--mono);
+}
+
+.hero line {
+  stroke: var(--border);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.hero line.base {
+  stroke: var(--border-strong);
+}
+
+.lead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  font-size: var(--fs-lead);
+  line-height: 1.4;
+}
+
+.lead p {
+  max-width: 34rem;
+  color: var(--text);
+}
+
+.lead p b {
+  font-weight: inherit;
+  color: var(--text-strong);
+}
+
+/* The counts. */
+
+.counts {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  margin: 0;
+  padding-top: 5rem;
+}
+
+.counts div {
+  display: grid;
+  gap: 0.25rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.counts dt {
+  order: 2;
+  color: var(--text-weak);
+}
+
+.counts dd {
+  order: 1;
+  margin: 0;
+  font-size: clamp(2rem, 1.2rem + 2.4vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 60rem) {
+  .counts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 40rem) {
+  .counts {
+    grid-template-columns: repeat(2, 1fr);
+    padding-top: 3.5rem;
+  }
+}
+
+/* Rows of samples: weights, widths, styles. A name column, then the line. */
+
+.rows {
+  display: grid;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.row:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.row > span {
+  color: var(--text-weak);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  font-stretch: 100%;
+  font-style: normal;
+}
+
+.row > p {
+  min-width: 0;
+  overflow: hidden;
+  font-size: clamp(1.5rem, 0.9rem + 2.4vw, 3rem);
+  line-height: 1.25;
+  white-space: nowrap;
+  text-overflow: clip;
+}
+
+@media (max-width: 40rem) {
+  .row {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .row > p {
+    white-space: normal;
+  }
+}
+
+.rows[data-italic] .row > p {
+  font-style: italic;
+}
+
+.toggle {
+  display: inline-flex;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--border);
+}
+
+.toggle button {
+  height: 2rem;
+  padding: 0 0.875rem;
+  border: 0;
+  background: none;
+  color: var(--text-weak);
+  font: inherit;
+  font-size: var(--fs-small);
+  cursor: pointer;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.toggle button[aria-pressed="true"] {
+  background: var(--bg-strong);
+  color: var(--text-inverted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .toggle button[aria-pressed="false"]:hover {
+    color: var(--text-strong);
+  }
+}
+
+/* A pair of large lines: upright and italic. */
+
+.pair {
+  display: grid;
+  gap: 0.5rem;
+  font-size: clamp(2.25rem, 1rem + 5vw, 6rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.pair p:last-child {
+  font-style: italic;
+}
+
+/* Ligatures: 55 in a grid of 11 by 5, or 5 by 11 on a phone. */
+
+.ligatures {
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+
+.ligatures span {
+  display: grid;
+  place-items: center;
+  height: 6.5rem;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  font-size: 2rem;
+  white-space: pre;
+}
+
+@media (max-width: 75rem) {
+  .ligatures span {
+    height: 5rem;
+    font-size: 1.375rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .ligatures {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .ligatures span {
+    height: 4.5rem;
+    font-size: 1.25rem;
+  }
+}
+
+[data-calt="off"] {
+  font-feature-settings: "calt" 0;
+}
+
+/* Code. */
+
+.code {
+  margin: 0;
+  padding: 1.75rem 2rem;
+  overflow-x: auto;
+  background: var(--bg-weak);
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  tab-size: 2;
+}
+
+.code code {
+  font: inherit;
+}
+
+.code .c {
+  color: var(--text-faint);
+}
+
+.code .k {
+  color: var(--text-weak);
+}
+
+.code .s {
+  color: var(--accent);
+}
+
+@media (max-width: 40rem) {
+  .code {
+    margin-inline: calc(var(--edge) * -1);
+    padding: 1.25rem var(--edge);
+    font-size: 14px;
+  }
+}
+
+/* Alternates: four tiles, default and alternate. */
+
+.alternates {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+
+.alternates button {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  padding: 1.25rem;
+  border: 0;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: none;
+  color: var(--text-weak);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.alternates button b {
+  display: block;
+  width: 100%;
+  color: var(--text-strong);
+  font-size: clamp(4rem, 2rem + 6vw, 8rem);
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+}
+
+.alternates button[aria-pressed="true"] {
+  background: var(--bg-weak);
+}
+
+.alternates button span:last-child {
+  color: var(--text-strong);
+}
+
+@media (max-width: 60rem) {
+  .alternates {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Scripts and symbols. */
+
+.scripts {
+  display: grid;
+}
+
+.scripts p {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.scripts p:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.scripts span {
+  color: var(--text-weak);
+}
+
+.scripts b {
+  overflow-wrap: anywhere;
+  font-size: clamp(1.5rem, 0.9rem + 2.4vw, 3rem);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+@media (max-width: 40rem) {
+  .scripts p {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+}
+
+.glyphs {
+  margin-top: 3rem;
+  color: var(--text);
+  font-size: clamp(1.25rem, 0.9rem + 1.4vw, 2rem);
+  line-height: 1.6;
+  letter-spacing: 0.25em;
+  overflow-wrap: anywhere;
+}
+
+/* The tester. */
+
+.tester {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+  color: var(--text-weak);
+}
+
+.controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.controls output {
+  min-width: 7.5rem;
+  color: var(--text-strong);
+}
+
+.controls input[type="range"] {
+  width: 10rem;
+  accent-color: var(--text-strong);
+}
+
+.tester [contenteditable] {
+  min-height: 1.2em;
+  padding-block: 1.5rem;
+  border-block: 1px solid var(--border);
+  outline: none;
+  font-size: clamp(2.5rem, 1rem + 6vw, 7rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+/* Install. */
+
+.install {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem 2rem;
+}
+
+.install h3 {
+  margin-bottom: 0.75rem;
+}
+
+.install .code {
+  margin-top: 1rem;
+}
+
+.copy {
+  max-width: 34rem;
+  color: var(--text);
+}
+
+@media (max-width: 60rem) {
+  .install {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Nerd: icons and the terminal. */
+
+.icons {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+
+@media (max-width: 60rem) {
+  .icons {
+    grid-template-columns: repeat(8, 1fr);
+  }
+}
+
+@media (max-width: 40rem) {
+  .icons {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .icons span {
+    font-size: 1.5rem;
+  }
+}
+
+.icons span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.terminal {
+  margin: 0;
+  padding: 1.5rem 1.75rem;
+  overflow-x: auto;
+  background: #0c0c0c;
+  color: #e6e6e6;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  color-scheme: dark;
+}
+
+.terminal code {
+  font: inherit;
+}
+
+.terminal .g { color: #7fd88f; }
+.terminal .b { color: #7699fe; }
+.terminal .p { color: #9d7cd8; }
+.terminal .o { color: #fab283; }
+.terminal .r { color: #e06c75; }
+.terminal .y { color: #e5c07b; }
+.terminal .d { color: #6a6a6a; }
+.terminal .bg-b { background: #7699fe; color: #0c0c0c; }
+.terminal .fg-b { color: #7699fe; }
+.terminal .bg-g { background: #7fd88f; color: #0c0c0c; }
+.terminal .fg-g { color: #7fd88f; }
+.terminal .bg-p { background: #9d7cd8; color: #0c0c0c; }
+.terminal .fg-p { color: #9d7cd8; }
+
+@media (max-width: 40rem) {
+  .terminal {
+    margin-inline: calc(var(--edge) * -1);
+    padding: 1.25rem var(--edge);
+    font-size: 13px;
+  }
+}
+
+/* Kinky: the eleven letters, OpenMono's first. */
+
+.letters {
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  gap: 2.5rem 0;
+  padding-block: 2rem;
+  border-block: 1px solid var(--border);
+}
+
+.letters div {
+  display: flex;
+  justify-content: center;
+  gap: 0.15em;
+  font-size: clamp(2.5rem, 1rem + 3vw, 4rem);
+  line-height: 1;
+}
+
+.letters .was {
+  color: var(--text-faint);
+  font-family: "OpenMono", ui-monospace, monospace;
+}
+
+@media (max-width: 60rem) {
+  .letters {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+@media (max-width: 40rem) {
+  .letters {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* The footer. */
+
+footer {
+  max-width: var(--page-max);
+  margin: 9rem auto 0;
+  padding: 2rem var(--edge) 3rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-weak);
+}
+
+footer a {
+  color: var(--text-strong);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+  transition: color 150ms ease;
+}
+
+footer a:hover {
+  color: var(--accent);
+}
+
+footer p {
+  max-width: 44rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+  }
+}

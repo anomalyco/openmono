@@ -2,3 +2,8 @@
 /dist/
 node_modules/
 .cloudflare/
+/site/.output/
+/site/.vinxi/
+/site/.wrangler/
+/site/public/fonts/
+/site/dist/
