@@ -5,9 +5,12 @@
   "type": "module",
   "scripts": {
     "fonts": "uvx --from 'fonttools[woff]' python script/fonts.py",
-    "dev": "([ -f public/fonts/OpenMono/fonts.css ] || bun run fonts) && vite dev",
-    "build": "bun run fonts && vite build",
+    "outlines": "uvx --from fonttools python script/outlines.py",
+    "agents": "bun script/agents.ts",
+    "dev": "([ -f public/fonts/OpenMono/fonts.css ] || bun run fonts) && bun run agents && vite dev",
+    "build": "bun run fonts && bun run agents && vite build",
     "typecheck": "bun check",
+    "test": "bun test",
     "preview": "bun script/preview.ts"
   },
   "dependencies": {

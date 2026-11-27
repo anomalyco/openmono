@@ -1,93 +1,70 @@
 import { For } from "solid-js"
 import { Head, Page } from "~/components/page"
 import { Hero } from "~/components/hero"
-import { Iosevka } from "~/components/footer"
 import { Rows } from "~/components/rows"
+import { Faq } from "~/components/faq"
+import { Install } from "~/components/install"
+import { Examples } from "~/components/examples"
+import { screens } from "~/components/screens"
+import { faq } from "~/content/faq"
+import { install } from "~/content/install"
+import { pages } from "~/content/pages"
 
 export default function Nerd() {
   return (
-    <Page
-      family="nerd"
-      footer={
-        <>
-          OpenMono Nerd is free under the SIL Open Font License 1.1. The icons come from the sets that Nerd Fonts
-          collects, each under its own license. Built on <Iosevka /> by Belleve Invis. Made by Anomaly.
-        </>
-      }
-    >
+    <Page family="nerd">
       <Hero
-        name="OpenMono Nerd"
-        width={7646}
-        counts={[
-          ["Icons", "10,876"],
-          ["Icon sets", "16"],
-          ["Characters", "14,428"],
-          ["Styles", "4"],
-          ["Ligatures", "55"],
-          ["Cell each", "1"],
-        ]}
+        name="Nerd"
+        label="OpenMono Nerd"
+        width={2246}
+        counts={pages.nerd.counts}
       >
-        <b>OpenMono Nerd</b> is OpenMono for terminals. It adds the icons that prompts, git tools, file lists and status
-        bars draw, and keeps every character to one cell.
+        {pages.nerd.lead}
       </Hero>
 
       <section aria-labelledby="icons">
         <Head id="icons" title="Icons">
-          10,876 icons from the sets that Nerd Fonts collects: Powerline, git, file types, systems, weather and status.
-          Every one fits its cell.
+          {pages.nerd.sections.icons}
         </Head>
-        <div class="icons" aria-hidden="true">
-          <For each={icons}>{(icon) => <span>{icon}</span>}</For>
+        <div class="panel">
+          <div class="cells icons" aria-hidden="true">
+            <For each={icons}>{(icon) => <span>{icon}</span>}</For>
+          </div>
         </div>
       </section>
 
       <section aria-labelledby="terminal">
         <Head id="terminal" title="In the terminal">
-          Every character is one cell, so columns hold. That includes the arrows and the ellipsis, which are two cells
-          wide in OpenMono.
+          {pages.nerd.sections.terminal}
         </Head>
         <pre class="terminal">
           <code innerHTML={terminal} />
         </pre>
       </section>
 
+      <Examples id="in-use" title="In use" screens={screens.nerd} />
+
       <section aria-labelledby="styles">
         <Head id="styles" title="Styles">
-          Four styles for the terminal: Regular, Bold, Italic and Bold Italic. The letters and the ligatures are
-          OpenMono's.
+          {pages.nerd.sections.styles}
         </Head>
         <Rows
           rows={[
-            { label: "Regular", text: "Every box holds a sign." },
-            { label: "Bold", text: "Quick hands, slow eyes.", style: { "font-weight": 700 } },
-            { label: "Italic", text: "Keep count if you can.", style: { "font-style": "italic" } },
+            { label: "Regular", text: "Every box holds a sign.", short: "A sign in each." },
+            { label: "Bold", text: "Quick hands, slow eyes.", short: "Quick hands.", style: { "font-weight": 700 } },
+            { label: "Italic", text: "Keep count if you can.", short: "Keep count.", style: { "font-style": "italic" } },
             { label: "Bold Italic", text: "No two the same.", style: { "font-weight": 700, "font-style": "italic" } },
           ]}
         />
       </section>
 
-      <section aria-labelledby="setup">
-        <Head id="setup" title="Set it up">
-          Install the files in <code>ttf/</code>, then set your terminal's font. The family name is{" "}
-          <code>OpenMono Nerd</code>.
-        </Head>
-        <div class="install">
-          <For each={setup}>
-            {([name, markup]) => (
-              <div>
-                <h3>{name}</h3>
-                <pre class="code">
-                  <code innerHTML={markup} />
-                </pre>
-              </div>
-            )}
-          </For>
-          <div>
-            <h3>iTerm2</h3>
-            <p class="copy">Settings › Profiles › Text › Font.</p>
-          </div>
-        </div>
-      </section>
+      <Install
+        id="setup"
+        title="Set it up"
+        platforms={install.nerd}
+      />
+
+      <Faq questions={faq.nerd} />
     </Page>
   )
 }
@@ -118,11 +95,3 @@ const terminal = `<span class="bg-b"> &#xf07c; ~/openmono </span><span class="fg
 <span class="g">✓</span> 184 files checked   <span class="y">⚠</span> 0 warnings   <span class="r">✗</span> 0 errors
 
 <span class="bg-p"> NORMAL </span><span class="fg-p" style="background: #2e2e2e">&#xe0b0;</span><span style="background: #2e2e2e"> &#xe0a0; main  &#xe628; site.js </span><span style="color: #2e2e2e">&#xe0b0;</span>          <span class="d">utf-8  &#xf017; 23:41  &#xf240; 98%</span>`
-
-const setup = [
-  ["Ghostty", `font-family = OpenMono Nerd`],
-  ["WezTerm", `config.font = wezterm.font(<span class="s">"OpenMono Nerd"</span>)`],
-  ["kitty", `font_family OpenMono Nerd`],
-  ["Alacritty", `[font.normal]\nfamily = <span class="s">"OpenMono Nerd"</span>`],
-  ["VS Code", `<span class="s">"terminal.integrated.fontFamily"</span>: <span class="s">"OpenMono Nerd"</span>`],
-]

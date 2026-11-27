@@ -1,11 +1,12 @@
 import { Meta, Title } from "@solidjs/meta"
-import type { JSX } from "solid-js"
+import { Show, type JSX } from "solid-js"
 import { Top } from "~/components/top"
 import { Footer } from "~/components/footer"
 import { families, type Family } from "~/lib/families"
+import { Copy } from "~/design/copy"
 
-/** A family's page: its head, the top bar, the sections and the footer's sentence. */
-export function Page(props: { family: Family; footer: JSX.Element; children: JSX.Element }) {
+/** A family's page: its head, the top bar, the sections and the footer. */
+export function Page(props: { family: Family; children: JSX.Element }) {
   return (
     <>
       <Title>{families[props.family].title}</Title>
@@ -17,17 +18,21 @@ export function Page(props: { family: Family; footer: JSX.Element; children: JSX
       <main id="content" tabindex="-1">
         {props.children}
       </main>
-      <Footer>{props.footer}</Footer>
+      <Footer family={props.family} />
     </>
   )
 }
 
 /** A section's heading and its sentence. */
-export function Head(props: { id: string; title: string; children: JSX.Element }) {
+export function Head(props: { id: string; title: string; children?: JSX.Element }) {
   return (
-    <div class="head">
+    <div class="head" data-design="heads spacing">
       <h2 id={props.id}>{props.title}</h2>
-      <p>{props.children}</p>
+      <Show when={props.children}>
+        <p>
+          <Copy id={props.id}>{props.children}</Copy>
+        </p>
+      </Show>
     </div>
   )
 }

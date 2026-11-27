@@ -2,6 +2,7 @@
 import { createHandler, StartServer } from "@solidjs/start/server"
 import { getRequestEvent } from "solid-js/web"
 import { families, familyOf } from "~/lib/families"
+import { markdownPath, pageUrl } from "~/lib/site"
 
 export default createHandler(() => (
   <StartServer
@@ -18,7 +19,16 @@ export default createHandler(() => (
             <meta name="color-scheme" content="light dark" />
             <meta name="theme-color" content="#fbfbfb" media="(prefers-color-scheme: light)" />
             <meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)" />
-            <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+            {/* opencode.ai's favicons, with the same tags (packages/ui/src/components/favicon.tsx in its repo). */}
+            <link rel="icon" type="image/png" href="/favicon-96x96-v3.png" sizes="96x96" />
+            <link rel="shortcut icon" href="/favicon-v3.ico" />
+            <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-v3.png" />
+            <link rel="manifest" href="/site.webmanifest" />
+            <meta name="apple-mobile-web-app-title" content="OpenMono" />
+            <link rel="canonical" href={pageUrl(family)} />
+            {/* For agents: this page as Markdown, and the index of the site's Markdown (script/agents.ts). */}
+            <link rel="alternate" type="text/markdown" href={markdownPath(family)} />
+            <link rel="describedby" href="/llms.txt" />
             <link
               rel="preload"
               href={`/fonts/${fonts[0]}/${fonts[0]}-Regular-latin.woff2`}

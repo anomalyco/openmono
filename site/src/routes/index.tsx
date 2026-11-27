@@ -1,39 +1,33 @@
-import { createSignal, For } from "solid-js"
+import { createEffect, createSignal, For, onCleanup, onMount } from "solid-js"
 import { Head, Page } from "~/components/page"
 import { Hero } from "~/components/hero"
-import { Iosevka } from "~/components/footer"
-import { Toggle, WeightRows, WidthRows, weights, widths } from "~/components/rows"
+import { Faq } from "~/components/faq"
+import { Pinned } from "~/components/pinned"
+import { Examples } from "~/components/examples"
+import { screens } from "~/components/screens"
+import { Install } from "~/components/install"
+import { WeightRows, WidthRows } from "~/components/rows"
+import { Rich } from "~/components/rich"
+import { alternates, kinky, ligatureGrid, scripts, symbols, weights, widths } from "~/content/facts"
+import { faq } from "~/content/faq"
+import { install } from "~/content/install"
+import { pages } from "~/content/pages"
 
 export default function OpenMono() {
   return (
-    <Page
-      family="openmono"
-      footer={
-        <>
-          OpenMono is free under the SIL Open Font License 1.1. It is built on <Iosevka /> by Belleve Invis. Made by
-          Anomaly.
-        </>
-      }
-    >
+    <Page family="openmono">
       <Hero
         name="OpenMono"
         width={4646}
-        counts={[
-          ["Styles", "90"],
-          ["Weights", "9"],
-          ["Widths", "5"],
-          ["Ligatures", "55"],
-          ["Alternates", "4"],
-          ["Characters", "3,526"],
-        ]}
+        counts={pages.openmono.counts}
+        about={[<Rich text={pages.openmono.about[0]} />, <Rich text={pages.openmono.about[1]} />]}
       >
-        <b>OpenMono</b> is a monospace family for code and terminals. Nine weights, five widths, upright and italic, all
-        on one cell. Free and open source.
+        {pages.openmono.lead}
       </Hero>
 
       <section aria-labelledby="weights">
         <Head id="weights" title="Weights">
-          Nine weights, Thin to Black. Each one is drawn on its own, not stretched or blended from a few masters.
+          {pages.openmono.sections.weights}
         </Head>
         <WeightRows
           texts={[
@@ -47,115 +41,57 @@ export default function OpenMono() {
             "Ninety cuts, one face.",
             "Black on the one.",
           ]}
+          short={[
+            "Hold still.",
+            "Run it past me.",
+            "Thin coming in.",
+            "One cell each.",
+            "I don't blink.",
+            "Pack the line.",
+            "Two tied in one.",
+            "Ninety cuts.",
+            "Black on the one.",
+          ]}
         />
       </section>
 
       <section aria-labelledby="widths">
         <Head id="widths" title="Widths">
-          Five widths. The cell narrows from 600 to 450 units, so a line holds up to a third more columns.
+          {pages.openmono.sections.widths}
         </Head>
-        <WidthRows text="Wide to tight, straight face." />
-      </section>
-
-      <section aria-labelledby="italic">
-        <Head id="italic" title="Italic">
-          Every style has an italic, at 11.8°. The letters lean. The cells stay where they are.
-        </Head>
-        <div class="pair">
-          <p>Straight face.</p>
-          <p>Lean on it.</p>
-        </div>
+        <WidthRows text="Wide to tight, straight face." short="Wide to tight." />
       </section>
 
       <Ligatures />
       <Alternates />
-
-      <section aria-labelledby="characters">
-        <Head id="characters" title="Characters">
-          3,526 characters in every style: Latin with Vietnamese and IPA, Greek, Cyrillic and Armenian, with arrows,
-          maths, box drawing and blocks.
-        </Head>
-        <div class="scripts">
-          <For each={scripts}>
-            {([name, sample]) => (
-              <p>
-                <span>{name}</span>
-                <b>{sample}</b>
-              </p>
-            )}
-          </For>
-        </div>
-        <p class="glyphs">← ↑ → ↓ ↔ ⇐ ⇒ ≤ ≥ ≠ ≈ ∞ √ ∑ ± × ÷ ┌ ─ ┐ │ └ ┘ ├ ┤ ░ ▒ ▓ █ ▲ ● ◆ ⌘ ⌥ ⇧ ⌃ ⏎ ⌫ € £ ¥</p>
-      </section>
-
+      <Letters />
+      <Characters />
+      <Examples id="in-use" title="In use" screens={screens.openmono} />
+      <Families />
       <Tester />
 
-      <section aria-labelledby="install">
-        <Head id="install" title="Install">
-          Download the zip and unzip it. Use the files in <code>ttf/</code> on the desktop and the files in{" "}
-          <code>woff2/</code> on the web.
-        </Head>
-        <div class="install">
-          <div>
-            <h3>Desktop</h3>
-            <p class="copy">
-              On macOS and Windows, open the files in <code>ttf/</code> and install them. On Linux:
-            </p>
-            <pre class="code">
-              <code innerHTML={desktop} />
-            </pre>
-          </div>
-          <div>
-            <h3>Web</h3>
-            <p class="copy">
-              One <code>@font-face</code> rule for each file you use.
-            </p>
-            <pre class="code">
-              <code innerHTML={web} />
-            </pre>
-          </div>
-          <div>
-            <h3>Editor</h3>
-            <p class="copy">
-              In VS Code's <code>settings.json</code>. Ligatures are off in VS Code until you turn them on.
-            </p>
-            <pre class="code">
-              <code innerHTML={editor} />
-            </pre>
-          </div>
-          <div>
-            <h3>Terminal</h3>
-            <p class="copy">
-              Use{" "}
-              <a href="/nerd" style="text-decoration: underline; text-underline-offset: 0.15em">
-                OpenMono Nerd
-              </a>
-              . Every character in it is one cell wide, and it has the icons that prompts and status bars draw.
-            </p>
-            <pre class="code">
-              <code>font-family = OpenMono Nerd</code>
-            </pre>
-          </div>
-        </div>
-      </section>
+      <Install
+        id="install"
+        title="Install"
+        platforms={install.openmono}
+      />
+
+      <Faq questions={faq.openmono} />
     </Page>
   )
 }
 
 function Ligatures() {
-  const [off, setOff] = createSignal(false)
   return (
     <section aria-labelledby="ligatures">
       <Head id="ligatures" title="Ligatures">
-        55 code ligatures, on by default. Each one keeps the cells of the characters you type, so columns still line up.
+        {pages.openmono.sections.ligatures}
       </Head>
-      <Toggle label="Ligatures" options={["On", "Off"]} value={off() ? 1 : 0} onChange={(index) => setOff(index === 1)} />
-      <div id="ligature-set" data-calt={off() ? "off" : undefined}>
-        <pre class="code">
-          <code innerHTML={code} />
-        </pre>
-        <div class="ligatures" style="margin-top: 3rem">
-          <For each={ligatures}>{(ligature) => <span>{ligature}</span>}</For>
+      <div class="panel">
+        <div class="cells ligatures">
+          <For each={ligatureGrid}>
+            {(ligature) => <span>{ligature}</span>}
+          </For>
         </div>
       </div>
     </section>
@@ -163,156 +99,383 @@ function Ligatures() {
 }
 
 function Alternates() {
-  const [on, setOn] = createSignal<string[]>([])
-  const settings = () => on().map((feature) => `"${feature}" 1`).join(", ")
   return (
     <section aria-labelledby="alternates">
       <Head id="alternates" title="Alternates">
-        Four optional letters, off by default. Turn one on to see it in the line below, or set it in your editor.
+        {pages.openmono.sections.alternates}
       </Head>
       <div class="alternates">
         <For each={alternates}>
-          {([feature, letter, name]) => {
-            const pressed = () => on().includes(feature)
-            return (
-              <button
-                type="button"
-                aria-pressed={pressed() ? "true" : "false"}
-                onClick={() => setOn((list) => (pressed() ? list.filter((item) => item !== feature) : [...list, feature]))}
-              >
-                <span>{feature}</span>
-                <b style={{ "font-feature-settings": pressed() ? `"${feature}" 1` : undefined }}>{letter}</b>
-                <span>{name}</span>
-              </button>
-            )
-          }}
+          {([feature, letter, name]) => (
+            <div>
+              <span data-slot="feature">{feature}</span>
+              <p data-slot="letters">
+                <b style={{ "font-feature-settings": `"${feature}" 1` }}>{letter}</b>
+                <span data-slot="default" title="The default">
+                  {letter}
+                </span>
+              </p>
+              <span data-slot="name">{name}</span>
+            </div>
+          )}
         </For>
-      </div>
-      <div class="pair" style="margin-top: 3rem">
-        <p id="alternate-sample" style={{ "font-style": "normal", "font-feature-settings": settings() || undefined }}>
-          A flag goes up at 0:00.
-        </p>
       </div>
     </section>
   )
 }
 
+/**
+ * The basic set, large: hovering a letter shows it in the preview, with its name and code point. Clicking one (or
+ * Enter or Space on it) pins it: the preview draws it as the hero draws the name (pinned.tsx), and hovering others
+ * leaves it until another click. Clicking it again, or Escape, unpins it.
+ */
+function Letters() {
+  const [hovered, setHovered] = createSignal("A")
+  const [pinned, setPinned] = createSignal<string>()
+  const current = () => pinned() ?? hovered()
+  const glyphOf = (event: Event) => (event.target as HTMLElement).closest<HTMLElement>("[data-glyph]")?.dataset.glyph
+  const show = (event: Event) => {
+    const glyph = glyphOf(event)
+    if (glyph) setHovered(glyph)
+  }
+  const pin = (glyph: string) => setPinned(pinned() === glyph ? undefined : glyph)
+  // Escape unpins from anywhere on the page.
+  onMount(() => {
+    const escape = (event: KeyboardEvent) => event.key === "Escape" && pinned() && setPinned(undefined)
+    document.addEventListener("keydown", escape)
+    onCleanup(() => document.removeEventListener("keydown", escape))
+  })
+  const key = (event: KeyboardEvent) => {
+    const glyph = glyphOf(event)
+    if (!glyph || (event.key !== "Enter" && event.key !== " ")) return
+    event.preventDefault()
+    pin(glyph)
+  }
+  return (
+    <section aria-labelledby="letters">
+      <Head id="letters" title="Letters">
+        {pages.openmono.sections.letters}
+      </Head>
+      <div class="panel letters-panel">
+        <div class="preview">
+          {/* One cell, 600 units wide, on the cap, x-height, baseline and descender lines, as in the hero. */}
+          <div class="stage" data-pinned={pinned() ? "" : undefined}>
+            <svg viewBox="-150 -900 900 1250" aria-hidden="true">
+              <For each={previewLines}>{(line) => <line x1="-3000" x2="3600" y1={line.y} y2={line.y} />}</For>
+              <text x="0" y="0" font-size="1000">
+                {current()}
+              </text>
+            </svg>
+            <Pinned glyph={pinned()} viewBox="-150 -900 900 1250" />
+            {/* The lines' notes, as in the hero: placed by the line's height in the viewBox (900 above the baseline,
+                1250 tall), which is how the SVG scales, since the stage is always wider than the cell. */}
+            <span class="notes" aria-hidden="true">
+              <For each={previewLines}>
+                {(line) => (
+                  <span style={{ top: `${((line.y + 900) / 1250) * 100}%` }}>
+                    <span data-slot="name">{line.name}</span> {line.value}
+                  </span>
+                )}
+              </For>
+            </span>
+          </div>
+          <span>{glyphName(current())}</span>
+          <span>{codePoint(current())}</span>
+        </div>
+        <div
+          class="cells letter-grid"
+          onPointerOver={show}
+          onFocusIn={show}
+          onClick={(event) => {
+            const glyph = glyphOf(event)
+            if (glyph) pin(glyph)
+          }}
+          onKeyDown={key}
+        >
+          <For each={basic}>
+            {(glyph) => (
+              <span
+                data-glyph={glyph}
+                role="button"
+                tabindex="0"
+                aria-label={glyphName(glyph)}
+                aria-pressed={pinned() === glyph ? "true" : "false"}
+                aria-current={current() === glyph ? "true" : undefined}
+              >
+                {glyph}
+              </span>
+            )}
+          </For>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Characters() {
+  return (
+    <section aria-labelledby="characters">
+      <Head id="characters" title="Characters">
+        {pages.openmono.sections.characters}
+      </Head>
+      <div class="panel characters">
+        <div class="rows">
+          <For each={scripts}>
+            {([name, sample, short]) => (
+              <div class="row">
+                <span>{name}</span>
+                <p>
+                  <span data-slot="long">{sample}</span>
+                  {short && <span data-slot="short">{short}</span>}
+                </p>
+              </div>
+            )}
+          </For>
+        </div>
+        <div class="cells symbols" data-design="symbols">
+          <For each={symbols.flatMap(([, glyphs]) => [...glyphs]).slice(0, -1)}>
+            {(glyph) => <span title={codePoint(glyph)}>{glyph}</span>}
+          </For>
+          {/* The last cell is OpenCode's logo, drawn as tall as a capital, until the fonts carry it. */}
+          <span role="img" aria-label="OpenCode logo" title="OpenCode logo">
+            <svg viewBox="0 0 240 300" aria-hidden="true">
+              <path d="M180 240H60V120H180V240Z" fill-opacity="0.24" />
+              <path d="M180 60H60V240H180V60ZM240 300H0V0H240V300Z" />
+            </svg>
+          </span>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/**
+ * Nerd and Kinky as one section each, side by side, set in their own families (one small font file each, app.css).
+ */
+function Families() {
+  return (
+    <div class="family-row">
+      <section class="family-section" aria-labelledby="nerd">
+        <Head id="nerd" title="OpenMono Nerd">
+          {pages.nerd.lead}
+        </Head>
+        <div class="panel" style={{ "font-family": '"OpenMono Nerd Sample", var(--mono)' }}>
+          <div class="cells icons" aria-hidden="true">
+            <For each={nerdIcons}>{(icon) => <span>{icon}</span>}</For>
+          </div>
+        </div>
+      </section>
+      <section class="family-section" aria-labelledby="kinky">
+        <Head id="kinky" title="OpenMono Kinky">
+          {pages.kinky.lead}
+        </Head>
+        <div class="panel" style={{ "font-family": '"OpenMono Kinky Sample", var(--mono)' }}>
+          <div class="cells kinky-letters">
+            <For each={kinky.letters}>
+              {(letter) => (
+                <span>
+                  <span class="was">{letter}</span>
+                  {letter}
+                </span>
+              )}
+            </For>
+            {/* Eleven letters; the twelfth cell is blank, to finish the grid. */}
+            <span aria-hidden="true" />
+          </div>
+        </div>
+      </section>
+    </div>
+  )
+}
+
+// The grid's set: the ones the Nerd page shows (Powerline, git, folders and files, languages, systems, status), then more
+// (script/fonts.py keeps the icons the pages draw).
+const nerdIcons = [
+  ...["\u{e0a0}", "\u{e725}", "\u{e729}", "\u{e727}", "\u{e726}", "\u{e702}", "\u{f09b}", "\u{f440}"],
+  ...["\u{f07b}", "\u{f07c}", "\u{f15b}", "\u{e628}", "\u{e627}", "\u{e60b}", "\u{e609}", "\u{e73c}"],
+  ...["\u{e7a8}", "\u{e7b0}", "\u{f179}", "\u{f17c}", "\u{f17a}", "\u{f120}", "\u{f489}", "\u{f1c0}"],
+  ...["\u{f233}", "\u{f0c2}", "\u{f0e7}", "\u{f240}", "\u{f1eb}", "\u{f017}", "\u{f013}", "\u{f023}"],
+  ...["\u{f00c}", "\u{f00d}", "\u{f071}", "\u{f004}", "\u{f02b}", "\u{f0c7}", "\u{e0c0}", "\u{e0a2}"],
+  ...["\u{f121}", "\u{f126}", "\u{f487}", "\u{f188}", "\u{f135}", "\u{f0ac}", "\u{f0ad}", "\u{f1b2}"],
+  // Interface, devices, files and languages.
+  ...["\u{f015}", "\u{f002}", "\u{f005}", "\u{f007}", "\u{f019}", "\u{f093}", "\u{f021}", "\u{f01c}"],
+  ...["\u{f030}", "\u{f03e}", "\u{f040}", "\u{f044}", "\u{f04b}", "\u{f04c}", "\u{f04d}", "\u{f05a}"],
+  ...["\u{f06e}", "\u{f073}", "\u{f075}", "\u{f084}", "\u{f085}", "\u{f08e}", "\u{f0a0}", "\u{f0c1}"],
+  ...["\u{f0c5}", "\u{f0ca}", "\u{f0e0}", "\u{f0eb}", "\u{f0f3}", "\u{f108}", "\u{f109}", "\u{f10b}"],
+  ...["\u{f11c}", "\u{f124}", "\u{f12e}", "\u{f13b}", "\u{f13c}", "\u{f15c}", "\u{f1c9}", "\u{f1e6}"],
+  ...["\u{f1f8}", "\u{f201}", "\u{e718}", "\u{e781}", "\u{e7ba}", "\u{e738}", "\u{e61e}", "\u{e61d}"],
+  ...["\u{f09e}", "\u{f0ed}", "\u{f0ee}", "\u{f0b0}", "\u{f0ce}", "\u{f0e8}", "\u{f1fc}", "\u{f1de}"],
+  ...["\u{f2db}", "\u{f0c9}", "\u{f0ae}", "\u{f024}"],
+]
+
 function Tester() {
+  // Two lines, set by the line break (the sample is pre-wrap).
+  const initial = "Download OpenMono\nUse it for free"
+  const [text, setText] = createSignal(initial)
   const [weight, setWeight] = createSignal(400)
   const [width, setWidth] = createSignal(0)
-  const [italic, setItalic] = createSignal(false)
+  const name = () => weights.find((item) => item[1] === weight())?.[0]
+  // What the sample is set in. Each style is its own font file, so the sample keeps its style until the next one
+  // has loaded: otherwise the line falls back to another font for a moment, rewraps, and the page below it jumps.
+  const [shown, setShown] = createSignal({ weight: 400, stretch: "100%" })
+  let sample!: HTMLDivElement
+  // The font shorthand takes a width only as a keyword, not a percentage.
+  const keyword: Record<string, string> = {
+    "100%": "normal",
+    "87.5%": "semi-condensed",
+    "75%": "condensed",
+    "62.5%": "extra-condensed",
+    "50%": "ultra-condensed",
+  }
+  const face = (value: number, stretch: string) => `${value} ${keyword[stretch] ?? "normal"} 1em "${sampleFamily()}"`
+  const sampleFamily = () => getComputedStyle(sample).fontFamily.split(",")[0]!.trim().replace(/^["']|["']$/g, "")
+  createEffect(() => {
+    const next = { weight: weight(), stretch: widths[width()]?.[1] ?? "100%" }
+    if (!sample || !document.fonts) return setShown(next)
+    const text = sample.textContent ?? ""
+    void document.fonts.load(face(next.weight, next.stretch), text).then(
+      // Only the latest choice applies, if the slider has moved on since.
+      () => next.weight === weight() && next.stretch === widths[width()]?.[1] && setShown(next),
+      () => setShown(next),
+    )
+  })
+  // The styles next to the current one load ahead, so a drag stays in step.
+  const warm = () => {
+    if (!document.fonts) return
+    const text = sample.textContent ?? ""
+    for (const [, value] of weights) void document.fonts.load(face(value, widths[width()]?.[1] ?? "100%"), text)
+    for (const [, stretch] of widths) void document.fonts.load(face(weight(), stretch), text)
+  }
   return (
-    <section aria-labelledby="try">
-      <Head id="try" title="Try it">
-        Type a line. Set the weight, the width and the slant.
-      </Head>
-      <div class="tester">
-        <div class="controls">
-          <label>
-            Weight{" "}
+    <section class="try" aria-labelledby="try">
+      {/* The title on the left, the two settings on the right, on one line. */}
+      <div class="try-head">
+        <Head id="try" title="Try it" />
+        <div class="dials" onPointerEnter={warm} onFocusIn={warm}>
+          <label class="dial">
+            <span data-slot="name">Weight</span>
+            <span data-slot="value" style={{ "font-weight": weight() }}>
+              {weight()}
+            </span>
+            <span data-slot="sub">{name()}</span>
             <input
               type="range"
               name="weight"
-              id="weight"
               min="100"
               max="900"
               step="100"
               value={weight()}
+              aria-valuetext={`${name()} ${weight()}`}
+              style={{ "--fill": `${((weight() - 100) / 800) * 100}%` }}
               onInput={(event) => setWeight(Number(event.currentTarget.value))}
             />
           </label>
-          <output for="weight">{`${weights.find((item) => item[1] === weight())?.[0]} ${weight()}`}</output>
-          <label>
-            Width{" "}
+          <label class="dial">
+            <span data-slot="name">Width</span>
+            <span data-slot="value" style={{ "font-stretch": widths[width()]?.[1] }}>
+              {widths[width()]?.[1]}
+            </span>
+            <span data-slot="sub">{widths[width()]?.[0]}</span>
             <input
               type="range"
               name="width"
-              id="width"
               min="0"
               max="4"
               step="1"
               value={width()}
+              aria-valuetext={widths[width()]?.[0]}
+              style={{ "--fill": `${(width() / 4) * 100}%` }}
               onInput={(event) => setWidth(Number(event.currentTarget.value))}
             />
           </label>
-          <output for="width">{widths[width()]?.[0]}</output>
-          <label>
-            <input type="checkbox" name="italic" checked={italic()} onInput={(event) => setItalic(event.currentTarget.checked)} />{" "}
-            Italic
-          </label>
+        </div>
+      </div>
+      <div class="tester">
+        {/* The same text at the widest width, out of sight under the sample: it takes the most lines, so it holds
+            the panel's height while the sliders move. */}
+        <div class="sample" data-slot="sizer" aria-hidden="true">
+          {text()}
         </div>
         <div
+          ref={sample}
+          class="sample"
           contenteditable="plaintext-only"
-          spellcheck="false"
+          spellcheck={false}
           aria-label="Sample text"
-          style={{
-            "font-weight": weight(),
-            "font-stretch": widths[width()]?.[1],
-            "font-style": italic() ? "italic" : "normal",
-          }}
+          style={{ "font-weight": shown().weight, "font-stretch": shown().stretch }}
+          onInput={(event) => setText(event.currentTarget.innerText)}
         >
-          Hold still. Run every character past me.
+          {initial}
         </div>
       </div>
     </section>
   )
 }
 
-const scripts = [
-  ["Latin", "Ångström, Łódź, Ærø, Señor"],
-  ["Vietnamese", "Kiểu chữ đứng thẳng"],
-  ["IPA", "/ˈoʊpən ˈmɒnoʊ/"],
-  ["Greek", "Ένα κελί για κάθε γράμμα"],
-  ["Cyrillic", "Одна клетка на букву"],
-  ["Armenian", "Տառատեսակ"],
-]
+const codePoint = (glyph: string) => `U+${glyph.codePointAt(0)?.toString(16).toUpperCase().padStart(4, "0")}`
 
-const alternates = [
-  ["cv01", "0", "Zero with a tall slash"],
-  ["cv02", "a", "Single-storey a"],
-  ["cv03", "f", "Tailed f"],
-  ["cv04", "g", "Double-storey g"],
-] as const
-
-// The 55, in the README's groups: arrows, equality, pipes, comments and tags, punctuation runs, checkboxes.
-const ligatures = [
-  ...["->", "-->", "--->", "->>", "<-", "<--", "<<-", "<->", "<-->", "=>", "==>", "=>>", "<==", "<=>", "<==>", ">->", "<-<", ">=>", "<=<"],
-  ...["==", "===", "!=", "!==", "!===", "<=", ">=", "<>"],
-  ...["||", "|||", "|>", "<|", "<|>"],
-  ...["*/", "<!--", "<!---", "</", "/>", "</>"],
-  ...["::", ":::", ":=", "=:", ":-", ":+", "<:", ":>", "<*", "*>", "<*>", "+++", "---", "___", "###"],
-  ...["- [ ]", "- [x]"],
-]
-
-const code = `<span class="c">// One cell for every character. No exceptions.</span>
-<span class="k">const</span> cell = 600
-
-<span class="k">export function</span> fits(line: string, columns: number): boolean {
-  <span class="k">return</span> [...line].length &lt;= columns
+const glyphName = (glyph: string) => {
+  if (/[A-Z]/.test(glyph)) return `Capital ${glyph}`
+  if (/[a-z]/.test(glyph)) return `Small ${glyph}`
+  if (/[0-9]/.test(glyph)) return `Digit ${digits[Number(glyph)]}`
+  return punctuation[glyph] ?? glyph
 }
 
-<span class="k">const</span> weights = [<span class="s">"Thin"</span>, <span class="s">"Regular"</span>, <span class="s">"Black"</span>] <span class="k">as const</span>
+const previewLines = [
+  { y: -690, name: "cap height", value: "690" },
+  { y: -520, name: "x-height", value: "520" },
+  { y: 0, name: "baseline", value: "0" },
+  { y: 220, name: "descender", value: "−220" },
+]
 
-<span class="k">for</span> (<span class="k">const</span> weight <span class="k">of</span> weights) {
-  <span class="k">if</span> (weight === <span class="s">"Black"</span> &amp;&amp; !fits(weight, 80)) <span class="k">throw</span> <span class="k">new</span> Error(<span class="s">"too wide"</span>)
-  log(weight, (w) =&gt; w.length &gt;= 4 || w !== <span class="s">"Thin"</span>)
+const digits = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
+
+const punctuation: Record<string, string> = {
+  "!": "Exclamation mark",
+  "?": "Question mark",
+  ".": "Full stop",
+  ",": "Comma",
+  ":": "Colon",
+  ";": "Semicolon",
+  "'": "Apostrophe",
+  '"': "Quotation mark",
+  "-": "Hyphen-minus",
+  _: "Low line",
+  "(": "Left parenthesis",
+  ")": "Right parenthesis",
+  "[": "Left square bracket",
+  "]": "Right square bracket",
+  "{": "Left curly bracket",
+  "}": "Right curly bracket",
+  "/": "Solidus",
+  "\\": "Reverse solidus",
+  "@": "Commercial at",
+  "#": "Number sign",
+  $: "Dollar sign",
+  "%": "Percent sign",
+  "&": "Ampersand",
+  "*": "Asterisk",
+  "+": "Plus sign",
+  "=": "Equals sign",
+  "<": "Less-than sign",
+  ">": "Greater-than sign",
+  "|": "Vertical line",
+  "~": "Tilde",
+  "^": "Circumflex accent",
+  "`": "Grave accent",
+  // Six more common signs, so the grid's last row is full at ten columns (100 cells). All one cell wide: the
+  // ellipsis is two cells in OpenMono, so it would spill out of its cell here.
+  "€": "Euro sign",
+  "£": "Pound sign",
+  "§": "Section sign",
+  "°": "Degree sign",
+  "±": "Plus-minus sign",
+  "·": "Middle dot",
 }
 
-<span class="c">&lt;!-- - [x] straight face --&gt;</span>
-<span class="c">&lt;!-- - [ ] blink        --&gt;</span>`
-
-const desktop = `mkdir -p ~/.local/share/fonts/OpenMono
-cp ttf/*.ttf ~/.local/share/fonts/OpenMono/
-fc-cache -f`
-
-const web = `@font-face {
-  font-family: <span class="s">"OpenMono"</span>;
-  src: url(<span class="s">"OpenMono-Regular.woff2"</span>) format(<span class="s">"woff2"</span>);
-  font-weight: 400;
-  font-display: swap;
-}`
-
-const editor = `{
-  <span class="s">"editor.fontFamily"</span>: <span class="s">"OpenMono"</span>,
-  <span class="s">"editor.fontLigatures"</span>: <span class="k">true</span>
-}`
+const basic = [
+  ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+  ..."abcdefghijklmnopqrstuvwxyz",
+  ..."0123456789",
+  ...Object.keys(punctuation),
+]

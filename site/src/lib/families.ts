@@ -27,7 +27,7 @@ export const families = {
     fonts: ["OpenMonoKinky", "OpenMono"],
     title: "OpenMono Kinky",
     description:
-      "OpenMono Kinky is OpenMono with eleven letters out of line: 90 styles, the same cells and the same ligatures.",
+      "OpenMono Kinky is OpenMono with a little kink: eleven letters get curves, tails and loops, in 90 styles with the same cells and ligatures.",
   },
 } satisfies Record<Family, { path: string; name: string; nav: string; fonts: string[]; title: string; description: string }>
 
