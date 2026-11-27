@@ -286,7 +286,7 @@ const opencode = (cells: Cells, L: Layout): Screen => {
     prompt(""),
     prompt(""),
     prompt(""),
-    prompt(`  〔b Build〕 〔pd ·〕 Claude Opus 5.5 〔pd ${L.small ? "OpenCode" : "OpenCode Zen"}〕`),
+    prompt("  〔b Build〕 〔pd ·〕 Claude Opus 5.5 〔pd OpenCode〕"),
     `  〔b ╹〕〔half ${" ".repeat(w - 5)}〕`,
     `  ${fit("〔d ~/openmono:main〕", w - 4 - width(status, cells), cells)}${status}`,
     "",
