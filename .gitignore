@@ -14,3 +14,4 @@ node_modules/
 /site/public/sitemap.xml
 /site/dist/
 /site/script/__pycache__/
+/site/.venv/

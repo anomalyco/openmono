@@ -35,13 +35,11 @@ export default defineConfig({
     solidStart() as PluginOption,
     nitro({
       compatibilityDate: "2024-09-19",
-      preset: "cloudflare-module",
-      cloudflare: {
-        nodeCompat: true,
-      },
-      // Every page as static HTML, so the content shows without JavaScript; the interactive parts hydrate.
+      // Static files only: the page is prerendered, so the content shows without JavaScript and the interactive
+      // parts hydrate. The deploy serves .output/public as a Worker's assets (../vite.config.ts).
+      preset: "static",
       prerender: {
-        routes: ["/", "/nerd", "/kinky"],
+        routes: ["/"],
       },
     }),
   ],

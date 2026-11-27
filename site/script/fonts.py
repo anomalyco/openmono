@@ -4,9 +4,7 @@ Each style gets a small `latin` file that every page loads, and a `rest` file th
 character outside it. OpenMono Nerd also gets an `icons` file with only the icons the pages draw: the icon
 characters in src/**/*.tsx, written as characters, \\u{...} escapes or HTML entities.
 
-Run from site/ with `bun run fonts`, which runs:
-
-    uvx --from 'fonttools[woff]' python script/fonts.py
+Run from site/ with `bun run fonts` (script/fonts.sh), which runs this file with fontTools and Brotli.
 """
 
 import html

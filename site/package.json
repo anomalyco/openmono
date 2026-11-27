@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "fonts": "uvx --from 'fonttools[woff]' python script/fonts.py",
+    "fonts": "sh script/fonts.sh",
     "outlines": "uvx --from fonttools python script/outlines.py",
     "agents": "bun script/agents.ts",
     "dev": "([ -f public/fonts/OpenMono/fonts.css ] || bun run fonts) && bun run agents && vite dev",
@@ -23,7 +23,6 @@
   },
   "devDependencies": {
     "@types/bun": "1.4.3",
-    "cf": "1.0.0-beta.12",
     "vite-plugin-solid": "2.11.10"
   }
 }
