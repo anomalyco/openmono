@@ -518,10 +518,10 @@ section {
   stroke-linecap: round;
 }
 
-/* The combs, in a warm orange against the blue (glyphs.tsx moves them): the teeth light, the line along their tips
-   strong, a faint fill between. */
+/* The combs, in the outlines' blue, muted (glyphs.tsx moves them): the teeth light, the line along their tips
+   stronger, a faint fill between. */
 .glyph-view {
-  --comb: light-dark(#e8590c, #ff8a3d);
+  --comb: var(--blue);
 }
 
 /* Muted: the combs sit behind the outline, not over it. */
@@ -1073,10 +1073,10 @@ section {
   transition: none;
 }
 
-/* The panel inverts the page, so the drawing takes the other scheme's blue and orange. */
+/* The panel inverts the page, so the drawing and its combs take the other scheme's blue. */
 .preview .pinned-view {
   --blue: light-dark(#5b9dff, #1f6feb);
-  --comb: light-dark(#ff8a3d, #e8590c);
+  --comb: var(--blue);
 }
 
 .preview .pinned-view[data-state="in"] {

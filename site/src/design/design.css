@@ -385,20 +385,6 @@
   display: inline;
 }
 
-/* Comb colour: orange (app.css), magenta, or the outlines' blue. */
-
-:root[data-d-comb-colour="magenta"] .glyph-view {
-  --comb: light-dark(#c2255c, #f06595);
-}
-
-:root[data-d-comb-colour="magenta"] .preview .pinned-view {
-  --comb: light-dark(#f06595, #c2255c);
-}
-
-:root[data-d-comb-colour="blue"] .glyph-view {
-  --comb: var(--blue);
-}
-
 /* Row labels above: each label on its own line, and the samples grow to fill the width. --chars (rows.tsx) is the
    longest sample's length, so the longest still fits on one line of a monospace cell 0.6em wide. */
 .rows {

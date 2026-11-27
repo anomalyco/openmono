@@ -32,7 +32,7 @@ export function Hero(props: { name: string; label?: string; about?: [JSX.Element
       {/* The whole band of the name, to the window's edges, turns the drawing on: not only the letters. */}
       <div
         class="name-band"
-        data-design="hero-lines hero-size hero-align hero-notes hero-hover cell-marks comb-colour comb-contours"
+        data-design="hero-lines hero-size hero-align hero-notes hero-hover cell-marks comb-contours"
         onPointerEnter={(event) => {
           setLoad(true)
           setHover(true)

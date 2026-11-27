@@ -26,7 +26,6 @@ export const settings = {
     label: "Cell marks",
     options: ["crosshairs and hovered cell", "crosshairs", "corner brackets", "hovered cell", "none"],
   },
-  "comb-colour": { label: "Comb colour", options: ["orange", "magenta", "blue"] },
   "comb-contours": { label: "Comb contours", options: ["outer only", "all"] },
   counts: {
     label: "Counts",
