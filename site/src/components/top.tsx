@@ -22,7 +22,7 @@ export function Top(_props: { family: Family }) {
   })
 
   return (
-    <header ref={header} class="top" data-design="theme accent">
+    <header ref={header} class="top" data-design="accent">
       <a
         class="logo"
         href="https://opencode.ai"

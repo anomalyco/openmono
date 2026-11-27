@@ -6,6 +6,8 @@ import { translations } from "~/i18n/server"
 import { families } from "~/lib/families"
 import { fromPathname, LOCALES, tag } from "~/lib/language"
 import { markdownPath, pageUrl } from "~/lib/site"
+import { bootScript } from "~/lib/theme"
+import { markdownKey } from "~/lib/view"
 
 // Every language's translations, for the pages this server renders (the prerender, and the dev server). A page's
 // own go into its document; the browser's scripts carry none (i18n/registry.ts).
@@ -27,6 +29,8 @@ export default createHandler(() => (
             <meta name="color-scheme" content="light dark" />
             <meta name="theme-color" content="#fbfbfb" media="(prefers-color-scheme: light)" />
             <meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)" />
+            {/* The reader's theme, on <html> before the first paint: no flash of the other one (lib/theme.ts). */}
+            <script innerHTML={bootScript(markdownKey)} />
             {/* opencode.ai's favicons, with the same tags (packages/ui/src/components/favicon.tsx in its repo). */}
             <link rel="icon" type="image/png" href="/favicon-96x96-v3.png" sizes="96x96" />
             <link rel="shortcut icon" href="/favicon-v3.ico" />

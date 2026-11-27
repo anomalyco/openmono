@@ -167,12 +167,16 @@
 :root[data-d-palette="black and green"] { --ground: #000; --ink: #33e07a; color-scheme: dark; }
 :root[data-d-palette="paper"] { --ground: #f3eee2; --ink: #1c1a17; color-scheme: light; }
 
-:root[data-d-theme="light"] {
+/* "Dark theme panels": inverted, the page's own, or grey. In grey a panel keeps the light theme's look in both
+   themes, opencode.ai's raised dark (#161616, its --card-media-bg) with light text, a step up from the dark page:
+   the panel's colour scheme is light, so every light-dark() colour used inside it (the ground, the text, the
+   accent, the hover tints, the Letters panel's blues) is the light theme's. The 1px lines between cells are the
+   page's ground, so they stay the page's real colour: --page-bg (app.css) is registered as a colour, so it is
+   resolved on <html>, in the page's scheme, and inherited as that colour, where --bg alone would be resolved again
+   in the panel's. The Alternates cards invert like the panels, so they follow. */
+[data-d-dark-panels="grey"] :is(.panel, .alternates > div) {
+  --bg: var(--page-bg);
   color-scheme: light;
-}
-
-:root[data-d-theme="dark"] {
-  color-scheme: dark;
 }
 
 :root[data-d-accent="grey"] {

@@ -53,6 +53,52 @@
   --nav-menu-mono: var(--mono);
 }
 
+/* The theme chosen with the footer's switch (lib/theme.ts, on <html> before the first paint). With none, the
+   system's: every colour here is a light-dark() pair, so it follows color-scheme. */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* The page's ground and its line as colours of the page's own scheme. They are registered, so they are resolved on
+   <html> and inherited as colours, where --bg and --border are light-dark() pairs resolved again wherever they are
+   used. The top bar's keyframes need that: Chromium keeps a keyframe's light-dark() colour when the scheme
+   changes while the page is open, and follows a registered colour. */
+@property --page-bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #fbfbfb;
+}
+
+@property --page-line {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #e0e0e0;
+}
+
+:root {
+  --page-bg: var(--bg);
+  --page-line: var(--border);
+}
+
+/* The page gives way to the Markdown view (lib/view.ts, components/page.tsx). A page whose reader had the view on
+   stays hidden until the view has loaded (data-markdown-boot, set before the first paint by lib/theme.ts's
+   script), so the page is never drawn first. */
+main > [data-slot="page"] {
+  display: contents;
+}
+
+:root:is([data-markdown], [data-markdown-boot]) main > [data-slot="page"] {
+  display: none;
+}
+
+:root[data-markdown-boot] main {
+  min-height: 100vh;
+}
+
 :root[data-family="nerd"] {
   --font: "OpenMono Nerd";
   --accent: light-dark(#2f8a4b, #7fd88f);
@@ -314,10 +360,11 @@ body {
   }
 }
 
+/* In the page's registered colours, so the bar follows a theme chosen while the page is scrolled. */
 @keyframes top-solid {
   to {
-    border-bottom-color: var(--border);
-    background: var(--bg);
+    border-bottom-color: var(--page-line);
+    background: var(--page-bg);
   }
 }
 

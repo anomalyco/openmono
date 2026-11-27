@@ -8,6 +8,7 @@ import { faq } from "~/content/faq"
 import { alternates, characters, count, kinky, ligatureGrid, ligatureGroups, ligatures, nerd, scripts, styles, weights, widths } from "~/content/facts"
 import { install } from "~/content/install"
 import { files, llms, page } from "~/content/markdown"
+import { humans, security } from "~/content/text-files"
 import { pages } from "~/content/pages"
 import { markdown, parse, plain } from "~/content/rich"
 import { families, type Family } from "~/lib/families"
@@ -186,7 +187,7 @@ describe("the pages that are removed for now", () => {
 
   test("the files for agents list one page", () => {
     const written = files()
-    expect(Object.keys(written).sort()).toEqual(["index.md", "llms-full.txt", "llms.txt", "robots.txt", "sitemap.xml"])
+    expect(Object.keys(written).sort()).toEqual([".well-known/security.txt", "humans.txt", "index.md", "llms-full.txt", "llms.txt", "robots.txt", "sitemap.xml"])
     for (const text of Object.values(written)) expect(text).not.toMatch(/\/(nerd|kinky)(\.md)?\b/)
   })
 })
@@ -217,6 +218,58 @@ describe("llms.txt and the other files", () => {
     const written = files()
     expect(written["robots.txt"]).toContain(`Sitemap: ${site.origin}/sitemap.xml`)
     expect([...written["sitemap.xml"]!.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1])).toEqual(LOCALES.map((locale) => pageUrl(locale)))
+  })
+
+  test("humans.txt: the wordmark, the families and the credits the README gives", () => {
+    const text = humans()
+    expect(files()["humans.txt"]).toBe(text)
+    const lines = text.split("\n").filter(Boolean)
+    // One measure: every line starts on the margin and none is wider than the wordmark.
+    const measure = [...lines[0]!].length
+    expect(measure).toBe(44)
+    for (const line of lines) {
+      expect(line.startsWith("    ")).toBe(true)
+      expect([...line].length).toBeLessThanOrEqual(measure)
+    }
+    // Rows with a leader fill the measure.
+    for (const line of lines.filter((item) => item.includes(" .."))) expect([...line].length).toBe(measure)
+    expect(text).toContain("THE OPEN SOURCE MONO FONT")
+    expect(text).toContain("A TYPEFACE BY ANOMALY")
+    expect(text).toContain(` ${styles} styles\n`)
+    expect(text).toContain(` ${nerd.styles.length} styles, ${count(nerd.icons)} icons\n`)
+    expect(text).toContain(` ${styles} styles, ${kinky.letters.length} letters\n`)
+    for (const credit of ["Anomaly", "Iosevka, Belleve Invis", "Nerd Fonts", "Punch", "SIL OFL 1.1"]) expect(text).toContain(credit)
+    // The README gives the same credits, and the file names nobody else: no handles and no addresses of people.
+    for (const credit of ["Belleve Invis", "Nerd Fonts", "Punch"]) expect(read("../README.md")).toContain(credit)
+    expect(text).not.toMatch(/@|x\.com/)
+    expect(text).toContain(site.repo.replace("https://", ""))
+    // Every character is one the font has: the block elements, the box-drawing line and ASCII.
+    expect(text).toMatch(/^[\n -~█▀▄─]+$/)
+    // llms.txt lists it, as opencode.ai's does.
+    expect(llms()).toContain(`- [humans.txt](${site.origin}/humans.txt): `)
+  })
+
+  test("security.txt has RFC 9116's fields, and expires within a year", () => {
+    const now = new Date("2026-11-27T15:04:05Z")
+    const text = security(now)
+    const fields = text.split("\n").filter((line) => line && !line.startsWith("#")).map((line) => [line.slice(0, line.indexOf(": ")), line.slice(line.indexOf(": ") + 2)])
+    expect(fields).toEqual([
+      ["Contact", `${site.repo}/security/advisories/new`],
+      ["Contact", "mailto:security@anoma.ly"],
+      ["Expires", "2027-11-27T00:00:00.000Z"],
+      ["Preferred-Languages", "en"],
+      ["Canonical", `${site.origin}/.well-known/security.txt`],
+    ])
+    // The repository has no SECURITY.md, so there is no Policy line to follow.
+    expect(text).not.toContain("Policy:")
+    // RFC 9116: Expires is less than a year away (2.5.5), and every other line is a comment or blank.
+    expect(new Date("2027-11-27T00:00:00.000Z").getTime() - now.getTime()).toBeLessThan(366 * 24 * 60 * 60 * 1000)
+    for (const line of text.split("\n")) expect(line === "" || line.startsWith("#") || /^[A-Za-z-]+: \S/.test(line)).toBe(true)
+    for (const line of text.split("\n")) expect([...line].length).toBeLessThanOrEqual(80)
+    expect(text).toContain("| Expires            | 27 November 2027 ")
+    // The file is written where the RFC puts it, and served as plain text.
+    expect(Object.keys(files())).toContain(".well-known/security.txt")
+    for (const file of ["/humans.txt", "/.well-known/security.txt"]) expect(read("public/_headers")).toContain(`${file}\n  ! Content-Type\n  Content-Type: text/plain; charset=utf-8`)
   })
 
   test("the origin is one constant, and the links are the footer's and the Download button's", () => {

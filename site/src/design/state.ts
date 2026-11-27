@@ -11,12 +11,13 @@ import { createStore } from "solid-js/store"
  */
 
 export const settings = {
-  theme: { label: "Theme", options: ["system", "light", "dark"] },
   palette: {
     label: "Colours",
     options: ["greys", "black and white", "black and yellow", "black and blue", "black and red", "black and pink", "black and green", "paper"],
   },
   accent: { label: "Accent", options: ["family", "grey"] },
+  // In the dark theme the panels invert to white, or keep the light theme's dark grey (opencode.ai's raised dark).
+  "dark-panels": { label: "Dark theme panels", options: ["inverted", "grey"] },
   "hero-lines": { label: "Metric lines", options: ["all", "baseline", "none"] },
   "hero-size": { label: "Name size", options: ["fill", "large", "medium"] },
   "hero-align": { label: "Name align", options: ["start", "center"] },

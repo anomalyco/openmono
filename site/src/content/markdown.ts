@@ -20,6 +20,7 @@ import {
 import { features, ghostty, install, iterm, ligaturesOff, terminals, webMore, zed, type Platform } from "~/content/install"
 import { pages } from "~/content/pages"
 import { markdown } from "~/content/rich"
+import { humans, security } from "~/content/text-files"
 import { families } from "~/lib/families"
 import { english, label, LOCALES } from "~/lib/language"
 import { markdownPath, pageUrl, site } from "~/lib/site"
@@ -295,6 +296,7 @@ export const llms = () =>
       `- [GitHub repository](${site.repo}): The font files, the README, the design notes in FONTLOG.md and the specimen.`,
       `- [Latest release](${site.release}): The download. \`OpenMonoAll-<version>.zip\` has all three families, as TTF and WOFF2.`,
       `- [License](${site.license}): The SIL Open Font License 1.1 and the copyright notices.`,
+      `- [humans.txt](${site.origin}/humans.txt): Who made OpenMono and what it is built on, as plain text.`,
     ].join("\n"),
   ].join("\n\n") + "\n"
 
@@ -318,4 +320,6 @@ export const files = (): Record<string, string> => ({
   "llms-full.txt": llmsFull(),
   "robots.txt": robots(),
   "sitemap.xml": sitemap(),
+  "humans.txt": humans(),
+  ".well-known/security.txt": security(),
 })

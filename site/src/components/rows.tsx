@@ -11,7 +11,7 @@ export type Row = { label: string; text: string; short?: string; style?: JSX.CSS
  */
 export function Rows(props: { rows: Row[] }) {
   return (
-    <div class="panel sample-rows">
+    <div class="panel sample-rows" data-design="dark-panels">
       <div
         class="rows"
         style={{
