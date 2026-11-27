@@ -1,5 +1,5 @@
 import { For, Show } from "solid-js"
-import { families, familyOrder, type Family } from "~/lib/families"
+import { families, type Family } from "~/lib/families"
 
 const site = "https://opencode.ai"
 const license = "https://github.com/anomalyco/openmono/blob/main/OFL.txt"
@@ -8,11 +8,11 @@ const github = "https://github.com/anomalyco/opencode"
 type Link = { label: string; href: string; external?: boolean; current?: boolean }
 
 // opencode.ai's footer columns (services/site/src/component/site/links.ts), after an OpenMono column of our own.
-const columns = (family: Family): { title: string; links: Link[] }[] => [
+const columns: { title: string; links: Link[] }[] = [
   {
     title: "OpenMono",
     links: [
-      ...familyOrder.map((item) => ({ label: families[item].name, href: families[item].path, current: item === family })),
+      { label: families.openmono.name, href: "/", current: true },
       { label: "GitHub", href: "https://github.com/anomalyco/openmono", external: true },
       { label: "License", href: license, external: true },
     ],
@@ -80,7 +80,7 @@ export function Footer(props: { family: Family }) {
   return (
     <footer data-design="footer">
       <nav data-slot="columns" aria-label="Footer">
-        <For each={columns(props.family)}>
+        <For each={columns}>
           {(column) => (
             <div data-slot="column">
               <h2>{column.title}</h2>
@@ -103,7 +103,7 @@ export function Footer(props: { family: Family }) {
         <p data-slot="copyright">
           <span data-slot="signature" aria-hidden="true" />
           <span>
-            ©{new Date().getFullYear()} <a href="https://anoma.ly">Anomaly</a> All rights reserved
+            ©{new Date().getFullYear()} <a href="https://anoma.ly">Anomaly</a> · All rights reserved
           </span>
         </p>
         <p data-slot="sentence">

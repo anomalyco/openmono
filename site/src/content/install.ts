@@ -1,8 +1,9 @@
 import type { Family } from "~/lib/families"
 
 /**
- * How to install and set each family: the pages' Install rows (components/install.tsx) and the same steps in the
- * Markdown pages (script/agents.ts). A step's `text` is in the Markdown subset of rich.ts. Its `code` is HTML, with
+ * How to install and set each family: the page's Install rows (components/install.tsx) and the same steps in its
+ * Markdown (script/agents.ts). The site is one page, so only `install.openmono` is drawn; `nerd` and `kinky` are the
+ * rows of the two pages that are removed for now, kept for when they come back. A step's `text` is in the Markdown subset of rich.ts. Its `code` is HTML, with
  * the strings and keywords in spans for the page's colours; `lang` is the Markdown fence's language.
  */
 export type Step = { text: string; code?: string; lang?: string }
@@ -99,8 +100,8 @@ export const install: Record<Family, Platform[]> = {
       name: "Terminal",
       steps: [
         {
-          text: `Use [OpenMono Nerd](/nerd). Every character in it is one cell wide, and it has the icons that prompts
-          and status bars draw. In Ghostty:`,
+          text: `Use OpenMono Nerd. Every character in it is one cell wide, and it has the icons that prompts and
+          status bars draw. In Ghostty:`,
           code: terminals[0][1],
         },
       ],

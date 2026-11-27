@@ -2,8 +2,10 @@ import { alternates, characters, count, kinky, ligatures, metrics, nerd, styles,
 import type { Family } from "~/lib/families"
 
 /**
- * Each page's questions and answers: the FAQ at its foot (components/faq.tsx) and the FAQ of its Markdown page
- * (script/agents.ts). The answers are in the Markdown subset of rich.ts.
+ * The questions and answers: the FAQ at the foot of the page (components/faq.tsx) and the FAQ of its Markdown
+ * (script/agents.ts). The answers are in the Markdown subset of rich.ts. The site is one page, so only `openmono` is
+ * drawn. The `nerd` and `kinky` lists are the FAQs of the two pages that are removed for now: they stay for when
+ * those pages come back, and the tests still check their numbers.
  */
 export type Question = [question: string, answer: string]
 
@@ -16,13 +18,13 @@ const free = `Yes. It is free under the SIL Open Font License 1.1, for personal,
 
 const whatIsNerd: Question = [
   "What is OpenMono Nerd?",
-  `[OpenMono for terminals](/nerd): ${count(nerd.icons)} icons from ${nerd.sets.length} Nerd Fonts sets, every
+  `OpenMono for terminals: ${count(nerd.icons)} icons from ${nerd.sets.length} Nerd Fonts sets, every
   character one cell wide, in ${nerd.styles.length} styles.`,
 ]
 
 const whatIsKinky: Question = [
   "What is OpenMono Kinky?",
-  `[OpenMono with a little kink](/kinky). Eleven letters get curves, tails and loops as their default shapes. The
+  `OpenMono with a little kink. Eleven letters get curves, tails and loops as their default shapes. The
   ${styles} styles, the cells and the ligatures are the same, and it installs beside OpenMono.`,
 ]
 
@@ -53,8 +55,8 @@ export const faq: Record<Family, Question[]> = {
         Iosevka's many character variants and stylistic sets.
       - **Accents and dots.** Letters with two accents, as in Vietnamese, are redrawn so both marks fit. Accents are
         lighter in the heavy weights, and dots are heavier in the light ones, so they stay clear at small sizes.
-      - **Families.** [OpenMono Nerd](/nerd) adds ${count(nerd.icons)} icons and makes every character one cell wide,
-        for terminals. [OpenMono Kinky](/kinky) changes eleven letters.
+      - **Families.** OpenMono Nerd adds ${count(nerd.icons)} icons and makes every character one cell wide, for
+        terminals. OpenMono Kinky changes eleven letters.
       - **Files.** All ${styles} styles come ready to use, as TTF and WOFF2. To get the same result from Iosevka, you
         would write the build plan and build it yourself.
 
@@ -103,7 +105,7 @@ export const faq: Record<Family, Question[]> = {
       "How is it different from OpenMono?",
       `It adds the icons, and every character is one cell wide, so columns hold in a terminal. It comes in
       ${nerd.styles.length} styles: Regular, Bold, Italic and Bold Italic. The letters and the ligatures are
-      [OpenMono](/)'s.`,
+      OpenMono's.`,
     ],
     [
       "How do I turn the ligatures off?",
@@ -126,7 +128,7 @@ export const faq: Record<Family, Question[]> = {
     [
       "How is it different from OpenMono?",
       `Eleven letters change: ${kinky.letters.slice(0, -1).join(", ")} and ${kinky.letters.at(-1)}. The ${styles}
-      styles, the cells and the ligatures are [OpenMono](/)'s, and its own family name, OpenMono Kinky, lets it
+      styles, the cells and the ligatures are OpenMono's, and its own family name, OpenMono Kinky, lets it
       install next to OpenMono.`,
     ],
     [

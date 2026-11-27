@@ -1,7 +1,5 @@
-import { useLocation } from "@solidjs/router"
 import { createSignal, For, Show, type JSX } from "solid-js"
 import { Copy } from "~/design/copy"
-import { familyOf } from "~/lib/families"
 import { Glyphs } from "./glyphs"
 
 // The metric lines, in font units (y down), and their notes.
@@ -17,7 +15,6 @@ const metrics = [
  * name, then the lead and the counts. Hovering the name draws its outlines and points over it (glyphs.tsx).
  */
 export function Hero(props: { name: string; label?: string; about?: [JSX.Element, JSX.Element]; width: number; counts: [string, string][]; children: JSX.Element }) {
-  const location = useLocation()
   // Read once: the columns are JSX built on each read of the prop, which would not match the server's HTML twice.
   const about = props.about
   const [load, setLoad] = createSignal(false)
@@ -56,7 +53,7 @@ export function Hero(props: { name: string; label?: string; about?: [JSX.Element
               {props.name}
             </text>
           </svg>
-          <Glyphs family={familyOf(location.pathname)} width={props.width} load={load()} active={active()} />
+          <Glyphs family="openmono" width={props.width} load={load()} active={active()} />
           <span class="notes" aria-hidden="true">
             <For each={metrics}>
               {([key, y, name, value]) => (

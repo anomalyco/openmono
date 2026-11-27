@@ -1,9 +1,10 @@
 import { alternates, characters, count, kinky, ligatures, nerd, styles, weights, widths } from "~/content/facts"
 
 /**
- * Each page's own copy: the hero's lead, the counts under it and the sentence under each section's title. The
- * routes draw it and script/agents.ts writes the same sentences into the Markdown pages. Rich copy is in the
- * Markdown subset of rich.ts.
+ * Each family's own copy: the hero's lead, the counts under it and the sentence under each section's title. The
+ * page draws `openmono`, and the leads of `nerd` and `kinky` over their two sections; script/agents.ts writes the
+ * same sentences into the page's Markdown, with the counts and the sentences of Nerd and Kinky. Their pages are
+ * removed for now. Rich copy is in the Markdown subset of rich.ts.
  */
 export const pages = {
   openmono: {

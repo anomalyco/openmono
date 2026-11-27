@@ -11,7 +11,7 @@ const DesignMode = import.meta.env.DEV ? clientOnly(() => import("~/design/mode"
 
 export default function App() {
   return (
-    // Plain links load each family as its own document, with its own fonts and `data-family`.
+    // Plain links load a document: the site is one page, and its links go to sections of it or to other sites.
     <Router explicitLinks={true} root={(props) => <MetaProvider><Suspense>{props.children}</Suspense><DesignMode /></MetaProvider>}>
       <FileRoutes />
     </Router>

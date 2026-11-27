@@ -1,16 +1,13 @@
-import { useLocation } from "@solidjs/router"
 import { onMount, Show, type JSX } from "solid-js"
-import { familyOf } from "~/lib/families"
 import { chosenCopy, editing } from "./state"
 
 /**
  * Copy that Design mode can swap or edit in place. In production it is the page's own children, unwrapped.
- * The id is per family (`<family>.<id>`), so each page keeps its own choices.
+ * The id is `openmono.<id>`: the site is one page, and the ids keep the form they had with a page for each family.
  */
 export function Copy(props: { id: string; children: JSX.Element }) {
   if (!import.meta.env.DEV) return props.children
-  const location = useLocation()
-  const id = () => `${familyOf(location.pathname)}.${props.id}`
+  const id = () => `openmono.${props.id}`
   return (
     <Show
       when={editing() !== id()}

@@ -1,5 +1,6 @@
-// The Markdown pages (script/agents.ts) and the pages say the same thing: every number in the copy is checked
-// against src/content/facts.ts, and the facts against the font files in ../fonts.
+// The page and its Markdown (script/agents.ts) say the same thing: every number in the copy is checked against
+// src/content/facts.ts, and the facts against the font files in ../fonts. The site is one page; the copy of the
+// Nerd and Kinky pages that are removed for now stays in src/content, and its numbers are checked too.
 import { describe, expect, test } from "bun:test"
 import { readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
@@ -9,11 +10,12 @@ import { install } from "~/content/install"
 import { files, llms, page } from "~/content/markdown"
 import { pages } from "~/content/pages"
 import { markdown, parse, plain } from "~/content/rich"
-import { families, familyOrder } from "~/lib/families"
-import { markdownPath, site } from "~/lib/site"
+import { families, type Family } from "~/lib/families"
+import { markdownPath, pageUrl, site } from "~/lib/site"
 
 const root = path.join(import.meta.dir, "..")
 const read = (file: string) => readFileSync(path.join(root, file), "utf8")
+const all: Family[] = ["openmono", "nerd", "kinky"]
 
 describe("facts", () => {
   test("the counts are the font files'", () => {
@@ -75,7 +77,7 @@ describe("the numbers in the copy", () => {
   })
 
   test("the content", () => {
-    for (const family of familyOrder) {
+    for (const family of all) {
       const copy = [
         families[family].description,
         pages[family].lead,
@@ -88,76 +90,103 @@ describe("the numbers in the copy", () => {
     }
   })
 
-  test("the routes", () => {
-    for (const route of ["index", "nerd", "kinky"]) expect(wrong(read(`src/routes/${route}.tsx`))).toEqual([])
+  test("the route", () => {
+    expect(wrong(read("src/routes/index.tsx"))).toEqual([])
   })
 
-  test("the Markdown pages and llms.txt", () => {
+  test("the Markdown page and llms.txt", () => {
     for (const text of Object.values(files())) expect(wrong(text)).toEqual([])
   })
 })
 
-describe("the Markdown pages", () => {
-  test("each has its page's facts", () => {
-    for (const family of familyOrder) {
-      const text = page(family)
-      expect(text.startsWith(`# ${families[family].name}\n\n> ${families[family].description}\n`)).toBe(true)
-      for (const [term, value] of pages[family].counts) expect(text).toContain(`- ${term}: ${value}`)
-      // The Letters grid of the OpenMono page is not in its Markdown: a reader that can't see has no use for it.
-      for (const [id, sentence] of Object.entries(pages[family].sections))
-        if (!(family === "openmono" && id === "letters")) expect(text).toContain(sentence.split(". ")[0]!)
-      for (const ligature of ligatures) expect(text).toContain(`\`${ligature}\``)
-      expect(text).toContain(`The ${ligatures.length}, as typed:`)
-      for (const [feature] of alternates) expect(text).toContain(`\`${feature}\``)
-      for (const name of ["OpenMono", "OpenMono Condensed", "OpenMono Nerd", "OpenMono Kinky"]) expect(text).toContain(`\`${name}\``)
-      for (const terminal of ["Ghostty", "WezTerm", "kitty", "Alacritty", "iTerm2", "VS Code"]) expect(text).toContain(terminal)
-      expect(text).toContain("OpenMonoAll-<version>.zip")
-      expect(text).toContain(site.release)
-      expect(text).toContain(`[SIL Open Font License 1.1](${site.license})`)
-      expect(text).toContain("you cannot sell the fonts on their own")
-      for (const credit of ["Iosevka", "Belleve Invis", "Nerd Fonts", "Anomaly", "Punch"]) expect(text).toContain(credit)
-    }
+describe("the Markdown page", () => {
+  const text = page()
+
+  test("it has OpenMono's facts", () => {
+    expect(text.startsWith(`# ${families.openmono.name}\n\n> ${families.openmono.description}\n`)).toBe(true)
+    for (const [term, value] of pages.openmono.counts) expect(text).toContain(`- ${term}: ${value}`)
+    // The Letters grid is not in the Markdown: a reader that can't see has no use for it.
+    for (const [id, sentence] of Object.entries(pages.openmono.sections)) if (id !== "letters") expect(text).toContain(sentence.split(". ")[0]!)
+    for (const ligature of ligatures) expect(text).toContain(`\`${ligature}\``)
+    expect(text).toContain(`The ${ligatures.length}, as typed:`)
+    for (const [feature] of alternates) expect(text).toContain(`\`${feature}\``)
+    for (const [name, value] of weights) expect(text).toContain(`| ${name} | \`${value}\` |`)
+    for (const [name, stretch, cell] of widths) expect(text).toContain(`| ${name} | \`${stretch}\` | ${cell} |`)
+    expect(text).toContain(`${styles} styles: ${weights.length} weights × ${widths.length} widths × upright and italic`)
+    expect(text).toContain("11.8°")
+    expect(text).toContain(`${count(characters.openmono)} characters`)
+    for (const editor of ["VS Code", "Zed", "@font-face", "font-feature-settings"]) expect(text).toContain(editor)
+    for (const name of ["OpenMono", "OpenMono Condensed", "OpenMono Nerd", "OpenMono Kinky"]) expect(text).toContain(`\`${name}\``)
+    expect(text).toContain("OpenMonoAll-<version>.zip")
+    expect(text).toContain(site.release)
+    expect(text).toContain(`[SIL Open Font License 1.1](${site.license})`)
+    expect(text).toContain("you cannot sell the fonts on their own")
+    for (const credit of ["Iosevka", "Belleve Invis", "Nerd Fonts", "Anomaly", "Punch"]) expect(text).toContain(credit)
   })
 
-  test("the weights, the widths and the characters", () => {
-    for (const family of ["openmono", "kinky"] as const) {
-      const text = page(family)
-      for (const [name, value] of weights) expect(text).toContain(`| ${name} | \`${value}\` |`)
-      for (const [name, stretch, cell] of widths) expect(text).toContain(`| ${name} | \`${stretch}\` | ${cell} |`)
-      expect(text).toContain(`${styles} styles: ${weights.length} weights × ${widths.length} widths × upright and italic`)
-      expect(text).toContain("11.8°")
-      expect(text).toContain(`${count(characters.openmono)} characters`)
-      for (const editor of ["VS Code", "Zed", "@font-face", "font-feature-settings"]) expect(text).toContain(editor)
+  test("it has OpenMono Nerd: the counts, the icons, the styles and the terminals", () => {
+    const section = text.slice(text.indexOf("\n## OpenMono Nerd\n"), text.indexOf("\n## OpenMono Kinky\n"))
+    expect(section).toContain(pages.nerd.lead)
+    for (const [term, value] of pages.nerd.counts) expect(section).toContain(`- ${term}: ${value}`)
+    for (const sentence of Object.values(pages.nerd.sections)) expect(section).toContain(sentence.split(". ")[0]!)
+    expect(section).toContain(`${count(nerd.icons)} icons`)
+    expect(section).toContain(`The ${nerd.sets.length} sets:`)
+    expect(section).toContain(`${count(characters.nerd)} characters`)
+    expect(section).toContain("Every character is one cell")
+    for (const style of nerd.styles) expect(section).toContain(`| ${style} |`)
+    // Every terminal's setting is under Install, with the Nerd page's own steps.
+    for (const step of install.nerd.find((platform) => platform.name === "Terminal")!.steps) {
+      expect(text).toContain(markdown(step.text))
+      if (step.code) for (const line of step.code.replace(/<[^>]+>/g, "").split("\n")) expect(text).toContain(line)
     }
-    const text = page("nerd")
-    expect(text).toContain(`${count(nerd.icons)} icons`)
-    expect(text).toContain(`The ${nerd.sets.length} sets:`)
-    expect(text).toContain(`${count(characters.nerd)} characters`)
-    for (const style of nerd.styles) expect(text).toContain(`| ${style} |`)
+    for (const terminal of ["Ghostty", "WezTerm", "kitty", "Alacritty", "iTerm2", "VS Code"]) expect(text).toContain(terminal)
+  })
+
+  test("it has OpenMono Kinky: the counts and the eleven letters", () => {
+    const section = text.slice(text.indexOf("\n## OpenMono Kinky\n"), text.indexOf("\n## Download\n"))
+    expect(section).toContain(pages.kinky.lead)
+    for (const [term, value] of pages.kinky.counts) expect(section).toContain(`- ${term}: ${value}`)
+    for (const letter of kinky.letters) expect(section).toContain(`\`${letter}\``)
+    for (const [, shape] of kinky.shapes) expect(section).toContain(shape)
+    expect(section).toContain(`${styles} styles`)
+    expect(section).toContain(`${count(characters.openmono)} characters`)
   })
 
   test("every install step and every question of the page", () => {
-    for (const family of familyOrder) {
-      const text = page(family)
-      for (const platform of install[family]) {
-        expect(text).toContain(`### ${platform.name}\n`)
-        for (const step of platform.steps) {
-          expect(text).toContain(markdown(step.text, (href) => (href.startsWith("/") ? `${site.origin}${href === "/" ? "/index" : href}.md` : href)))
-          if (step.code) for (const line of step.code.replace(/<[^>]+>/g, "").split("\n")) expect(text).toContain(line)
-        }
+    for (const platform of install.openmono) {
+      expect(text).toContain(`### ${platform.name}\n`)
+      for (const step of platform.steps) {
+        expect(text).toContain(markdown(step.text))
+        if (step.code) for (const line of step.code.replace(/<[^>]+>/g, "").split("\n")) expect(text).toContain(line)
       }
-      for (const [question, answer] of faq[family]) {
-        expect(text).toContain(`### ${question}\n`)
-        for (const block of parse(answer)) {
-          const first = block.type === "paragraph" ? block.inline[0] : block.items[0]?.[0]
-          if (typeof first === "string") expect(text).toContain(first)
-        }
+    }
+    for (const [question, answer] of faq.openmono) {
+      expect(text).toContain(`### ${question}\n`)
+      for (const block of parse(answer)) {
+        const first = block.type === "paragraph" ? block.inline[0] : block.items[0]?.[0]
+        if (typeof first === "string") expect(text).toContain(first)
       }
     }
   })
+})
 
-  test("no link to a page of the site that is not Markdown", () => {
-    for (const family of familyOrder) expect(page(family)).not.toMatch(/\]\(\/[^)]*\)/)
+describe("the pages that are removed for now", () => {
+  const paths = /["'`(]\/(nerd|kinky)\b/
+
+  test("no copy and no code links to them", () => {
+    for (const family of all) {
+      const copy = [...faq[family].flat(), ...install[family].flatMap((platform) => platform.steps.map((step) => step.text)), ...Object.values(pages[family].sections)]
+      for (const item of copy) expect(item).not.toMatch(/\]\(\//)
+    }
+    for (const file of ["src/routes/index.tsx", "src/components/footer.tsx", "src/components/top.tsx", "src/entry-server.tsx", "src/lib/families.ts", "src/lib/site.ts"])
+      expect(read(file)).not.toMatch(paths)
+    expect(readdirSync(path.join(root, "src", "routes")).sort()).toEqual(["[...404].tsx", "index.tsx"])
+  })
+
+  test("the files for agents list one page", () => {
+    const written = files()
+    expect(Object.keys(written).sort()).toEqual(["index.md", "llms-full.txt", "llms.txt", "robots.txt", "sitemap.xml"])
+    for (const text of Object.values(written)) expect(text).not.toMatch(/\/(nerd|kinky)(\.md)?\b/)
   })
 })
 
@@ -170,31 +199,30 @@ describe("llms.txt and the other files", () => {
     expect(sections.map((section) => section.split("\n")[0])).toEqual(["Pages", "Optional"])
     for (const section of sections)
       for (const line of section.split("\n").slice(1).filter(Boolean)) expect(line).toMatch(/^- \[[^\]]+\]\(https:\/\/[^)]+\): \S/)
-    for (const family of familyOrder) expect(text).toContain(`- [${families[family].name}](${site.origin}${markdownPath(family)}): `)
+    expect(sections[0]!.split("\n").slice(1).filter(Boolean)).toHaveLength(1)
+    expect(text).toContain(`- [OpenMono](${site.origin}${markdownPath}): `)
     for (const url of [site.repo, site.release, site.license]) expect(text).toContain(`](${url}): `)
   })
 
-  test("llms-full.txt is the three pages", () => {
-    const all = files()
-    for (const family of familyOrder) {
-      expect(all[markdownPath(family).slice(1)]).toBe(`${page(family)}\n`)
-      expect(all["llms-full.txt"]).toContain(page(family))
-    }
+  test("llms-full.txt is the page", () => {
+    const written = files()
+    expect(written[markdownPath.slice(1)]).toBe(`${page()}\n`)
+    expect(written["llms-full.txt"]).toBe(`${page()}\n`)
   })
 
   test("robots.txt and the sitemap", () => {
-    const all = files()
-    expect(all["robots.txt"]).toContain(`Sitemap: ${site.origin}/sitemap.xml`)
-    expect([...all["sitemap.xml"]!.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1])).toEqual(
-      familyOrder.map((family) => site.origin + families[family].path),
-    )
+    const written = files()
+    expect(written["robots.txt"]).toContain(`Sitemap: ${site.origin}/sitemap.xml`)
+    expect([...written["sitemap.xml"]!.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1])).toEqual([pageUrl])
   })
 
   test("the origin is one constant, and the links are the footer's and the Download button's", () => {
     expect(site.origin).toMatch(/^https:\/\/[^/]+$/)
+    expect(pageUrl).toBe(`${site.origin}/`)
     expect(read("src/components/footer.tsx")).toContain(`"${site.license}"`)
     expect(read("src/components/footer.tsx")).toContain(`"${site.repo}"`)
     expect(read("src/lib/download.ts")).toContain("site.release")
-    expect(read("src/entry-server.tsx")).toContain("markdownPath(family)")
+    expect(read("src/entry-server.tsx")).toContain("href={markdownPath}")
+    expect(read("src/entry-server.tsx")).toContain("href={pageUrl}")
   })
 })

@@ -1,18 +1,15 @@
 // @refresh reload
 import { createHandler, StartServer } from "@solidjs/start/server"
-import { getRequestEvent } from "solid-js/web"
-import { families, familyOf } from "~/lib/families"
+import { families } from "~/lib/families"
 import { markdownPath, pageUrl } from "~/lib/site"
 
 export default createHandler(() => (
   <StartServer
     document={({ assets, children, scripts }) => {
-      const event = getRequestEvent()
-      const family = familyOf(event ? new URL(event.request.url).pathname : "/")
-      const fonts = families[family].fonts
+      const fonts = families.openmono.fonts
       return (
-        // The family's accent and font variables (app.css) apply from the first paint.
-        <html lang="en" data-family={family}>
+        // The family's accent and font variables (app.css) apply from the first paint. The site is one page, OpenMono's.
+        <html lang="en" data-family="openmono">
           <head>
             <meta charset="utf-8" />
             <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -25,9 +22,9 @@ export default createHandler(() => (
             <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-v3.png" />
             <link rel="manifest" href="/site.webmanifest" />
             <meta name="apple-mobile-web-app-title" content="OpenMono" />
-            <link rel="canonical" href={pageUrl(family)} />
+            <link rel="canonical" href={pageUrl} />
             {/* For agents: this page as Markdown, and the index of the site's Markdown (script/agents.ts). */}
-            <link rel="alternate" type="text/markdown" href={markdownPath(family)} />
+            <link rel="alternate" type="text/markdown" href={markdownPath} />
             <link rel="describedby" href="/llms.txt" />
             <link
               rel="preload"
