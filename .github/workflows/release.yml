@@ -52,7 +52,6 @@ jobs:
             if [ -d "fonts/$family/licenses" ]; then cp -R "fonts/$family/licenses" "$stage/"; fi
             (cd dist && zip -q -r -X "$family-$version.zip" "$family-$version")
           done
-          (cd dist && zip -q -r -X "OpenMonoAll-$version.zip" "OpenMono-$version" "OpenMonoNerd-$version" "OpenMonoKinky-$version")
           ls -l dist/*.zip
 
       - name: Write the release notes
@@ -82,5 +81,4 @@ jobs:
             --verify-tag \
             "dist/OpenMono-$version.zip" \
             "dist/OpenMonoNerd-$version.zip" \
-            "dist/OpenMonoKinky-$version.zip" \
-            "dist/OpenMonoAll-$version.zip"
+            "dist/OpenMonoKinky-$version.zip"

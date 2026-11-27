@@ -44,7 +44,7 @@ Download all three families from [openmono.com](https://openmono.com). For
 OpenMono alone, download `OpenMono-<version>.zip` from the
 [latest release](https://github.com/anomalyco/openmono/releases/latest) and
 unzip it. Use the files in `ttf/` on the desktop. Use the files in `woff2/`
-on the web. `OpenMonoAll-<version>.zip` has all three families.
+on the web.
 
 ### macOS
 
