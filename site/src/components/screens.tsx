@@ -338,10 +338,10 @@ const bar = (fraction: number, n: number, colour: string) => {
 
 const processes = [
   ["4127", "david", "24", "0", "38.2", "3.6", "1.2G", "12:04.11", "opencode --continue", "\u{f489}", "opencode"],
-  ["2210", "david", "31", "0", "21.7", "2.4", "812M", "3:41.07", "punch build --all --woff2", "\u{f0ad}", "punch"],
-  ["918", "root", "47", "-20", "6.4", "0.4", "144M", "41:22.90", "WindowServer -daemon", "\u{f179}", "WindowServ"],
-  ["3302", "david", "31", "0", "3.1", "1.5", "508M", "0:58.34", "ghostty", "\u{f120}", "ghostty"],
-  ["7781", "david", "31", "0", "1.8", "0.3", "96M", "0:07.12", "bun run dev --port 3020", "\u{e76f}", "bun"],
+  ["2210", "dax", "31", "0", "21.7", "2.4", "812M", "3:41.07", "punch build --all --woff2", "\u{f0ad}", "punch"],
+  ["918", "jay", "31", "0", "6.4", "0.4", "144M", "41:22.90", "nvim site/src/app.css", "\u{f120}", "nvim"],
+  ["3302", "kit", "31", "0", "3.1", "1.5", "508M", "0:58.34", "ghostty", "\u{f120}", "ghostty"],
+  ["7781", "ryan", "31", "0", "1.8", "0.3", "96M", "0:07.12", "bun run dev --port 3020", "\u{e76f}", "bun"],
   ["412", "root", "4", "0", "0.9", "0.1", "38M", "9:15.66", "mds_stores", "\u{f002}", "mds_stores"],
 ]
 
@@ -365,6 +365,7 @@ const dashboard = (cells: Cells, L: Layout): Screen => {
     ...sides(
       [
         ` 〔c ${spark(30, 0)}〕  〔s 38%〕`,
+        "",
         ` core 1  ${bar(0.64, 22, "g")}  64%`,
         ` core 2  ${bar(0.41, 22, "g")}  41%`,
         ` core 3  ${bar(0.83, 22, "y")}  83%`,
@@ -405,9 +406,11 @@ const dashboard = (cells: Cells, L: Layout): Screen => {
         [
           ` 〔c ${spark(40, 0)}〕  〔s 38%〕`,
           ` 〔c ${spark(40, 2.1)}〕  〔s 21%〕`,
-          ` core 1  ${bar(0.64, 30, "g")}   64%`,
-          ` core 2  ${bar(0.41, 30, "g")}   41%`,
-          ` core 3  ${bar(0.83, 30, "y")}   83%`,
+          "",
+          // 31 cells of bar, so the cores' percentages end on the graphs' column.
+          ` core 1  ${bar(0.64, 31, "g")}   64%`,
+          ` core 2  ${bar(0.41, 31, "g")}   41%`,
+          ` core 3  ${bar(0.83, 31, "y")}   83%`,
         ],
         left - 2,
         cells,
@@ -418,6 +421,7 @@ const dashboard = (cells: Cells, L: Layout): Screen => {
           ` cache  ${bar(0.27, 20, "p")}   4.1G`,
           nerd ? ` \u{f0a0} ssd  ${bar(0.22, 20, "g")}   412G` : ` swap   ${bar(0, 20, "g")}   0.0G`,
           nerd ? ` \u{f240} bat  ${bar(0.98, 20, "g")}    98%` : ` free   ${bar(0.17, 20, "g")}   2.7G`,
+          "",
           " load   〔s 2.41  1.97  1.62〕",
         ],
         right - 2,
@@ -431,7 +435,7 @@ const dashboard = (cells: Cells, L: Layout): Screen => {
       [
         `〔d ${processRow(["PID", "USER", "PRI", "NI", "CPU%", "MEM%", "RES", "TIME"], "COMMAND")}〕`,
         `〔inv-a ${fit(processRow(processes[0] ?? [], command(processes[0] ?? [])), w - 2, cells)}〕`,
-        ...processes.slice(1).map((row) => processRow(row, command(row))),
+        ...processes.slice(1, 5).map((row) => processRow(row, command(row))),
       ],
       w - 2,
       cells,
