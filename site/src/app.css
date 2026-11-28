@@ -1259,11 +1259,8 @@ section {
   outline-offset: -2px;
 }
 
-.letter-grid > span[aria-current] {
-  background: color-mix(in srgb, var(--text-inverted) 12%, var(--bg-strong));
-}
-
-/* The pinned letter: a stronger fill. */
+/* The letter in the preview has no fill of its own: a cell is tinted only under the pointer (the cells' shared
+   hover) and, stronger, when it is pinned. */
 .letter-grid > span {
   position: relative;
   cursor: pointer;
