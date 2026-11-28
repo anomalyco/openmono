@@ -3,13 +3,13 @@ import { markdownPath } from "~/lib/site"
 
 /**
  * The Markdown view, after opencode.ai's: the footer's robot button (components/view-controls.tsx) shows the page
- * as its Markdown, the text of /index.md, in place of the page (components/page.tsx); the person button, the view's
- * "Home" and the keys "m" then "d" lead back. The view's code and the Markdown load when first wanted. The choice
+ * as its Markdown, the text of /index.md, in place of the page (components/page.tsx); the person button, the top
+ * bar's "Home" (components/top.tsx) and the keys "m" then "d" lead back. The view's code and the Markdown load when first wanted. The choice
  * is kept for the tab's session, so a reload or another language's page keeps the view.
  */
 export const markdownKey = "openmono-markdown-view"
 
-type View = { MarkdownView: Component<{ source: string; file: string; href: string; onHome: () => void }>; source: string }
+type View = { MarkdownView: Component<{ source: string; file: string }>; source: string }
 
 const [shown, setShown] = createSignal(false)
 const [view, setView] = createSignal<View>()

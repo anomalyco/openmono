@@ -4,6 +4,7 @@ import { getRequestEvent } from "solid-js/web"
 import { register, translationElement, translationJson } from "~/i18n/registry"
 import { translations } from "~/i18n/server"
 import { families } from "~/lib/families"
+import { fontUrl } from "~/lib/fonts"
 import { fromPathname, LOCALES, tag } from "~/lib/language"
 import { markdownPath, pageUrl } from "~/lib/site"
 import { bootScript } from "~/lib/theme"
@@ -46,15 +47,17 @@ export default createHandler(() => (
             {/* For agents: this page as Markdown, and the index of the site's Markdown (script/agents.ts). */}
             <link rel="alternate" type="text/markdown" href={markdownPath} />
             <link rel="describedby" href="/llms.txt" />
+            {/* The fonts' addresses carry a hash of their bytes (lib/fonts.ts). The preload's is the one in fonts.css,
+                so the file is fetched once. */}
             <link
               rel="preload"
-              href={`/fonts/${fonts[0]}/${fonts[0]}-Regular-latin.woff2`}
+              href={fontUrl(`${fonts[0]}/${fonts[0]}-Regular-latin.woff2`)}
               as="font"
               type="font/woff2"
               crossorigin="anonymous"
             />
             {fonts.map((font) => (
-              <link rel="stylesheet" href={`/fonts/${font}/fonts.css`} />
+              <link rel="stylesheet" href={fontUrl(`${font}/fonts.css`)} />
             ))}
             {assets}
           </head>

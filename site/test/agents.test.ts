@@ -2,16 +2,17 @@
 // src/content/facts.ts, and the facts against the font files in ../fonts. The site is one page; the copy of the
 // Nerd and Kinky pages that are removed for now stays in src/content, and its numbers are checked too.
 import { describe, expect, test } from "bun:test"
-import { readdirSync, readFileSync } from "node:fs"
+import { existsSync, readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
 import { faq } from "~/content/faq"
-import { alternates, characters, count, kinky, ligatureGrid, ligatureGroups, ligatures, nerd, scripts, styles, weights, widths } from "~/content/facts"
+import { alternates, characters, count, kinky, ligatureGrid, ligatureGroups, ligatures, logo, nerd, scripts, styles, weights, widths } from "~/content/facts"
 import { install } from "~/content/install"
 import { files, llms, page } from "~/content/markdown"
 import { humans, security } from "~/content/text-files"
 import { pages } from "~/content/pages"
 import { markdown, parse, plain } from "~/content/rich"
 import { families, type Family } from "~/lib/families"
+import { fontUrl } from "~/lib/fonts"
 import { english, label, LOCALES } from "~/lib/language"
 import { markdownPath, pageUrl, site } from "~/lib/site"
 
@@ -40,9 +41,9 @@ describe("facts", () => {
   })
 
   test("the hero's counts", () => {
-    expect(pages.openmono.counts).toEqual([["styles", "90"], ["weights", "9"], ["widths", "5"], ["ligatures", "55"], ["alternates", "4"], ["characters", "3,526"]])
-    expect(pages.nerd.counts).toEqual([["icons", "10,876"], ["icon sets", "16"], ["characters", "14,428"], ["styles", "4"], ["ligatures", "55"], ["cell each", "1"]])
-    expect(pages.kinky.counts).toEqual([["letters with a kink", "11"], ["styles", "90"], ["weights", "9"], ["widths", "5"], ["ligatures", "55"], ["characters", "3,526"]])
+    expect(pages.openmono.counts).toEqual([["styles", "90"], ["weights", "9"], ["widths", "5"], ["ligatures", "55"], ["alternates", "4"], ["characters", "3,527"]])
+    expect(pages.nerd.counts).toEqual([["icons", "10,876"], ["icon sets", "16"], ["characters", "14,429"], ["styles", "4"], ["ligatures", "55"], ["cell each", "1"]])
+    expect(pages.kinky.counts).toEqual([["letters with a kink", "11"], ["styles", "90"], ["weights", "9"], ["widths", "5"], ["ligatures", "55"], ["characters", "3,527"]])
   })
 })
 
@@ -74,7 +75,7 @@ function wrong(text: string) {
 
 describe("the numbers in the copy", () => {
   test("the check finds a wrong number", () => {
-    expect(wrong("91 styles, ten weights and 54 code ligatures in 3,527 characters")).toEqual(["91 styles", "ten weights", "54 code ligatures", "3,527 characters"])
+    expect(wrong("91 styles, ten weights and 54 code ligatures in 3,528 characters")).toEqual(["91 styles", "ten weights", "54 code ligatures", "3,528 characters"])
     expect(wrong("90 styles, nine weights, Five widths, 55 ligatures, 10,876 icons from 16 Nerd Fonts sets, every character")).toEqual([])
   })
 
@@ -169,6 +170,72 @@ describe("the Markdown page", () => {
         if (typeof first === "string") expect(text).toContain(first)
       }
     }
+  })
+})
+
+describe("the fonts on the web", () => {
+  const versions: Record<string, string> = JSON.parse(read("src/lib/font-versions.json"))
+
+  test("every font address the site writes by hand carries the hash script/fonts.py wrote", () => {
+    const urls = [...read("src/app.css").matchAll(/url\("\/fonts\/([^"?]+)(?:\?v=([^"]*))?"\)/g)]
+    expect(urls.map((match) => match[1])).toEqual(["OpenMonoNerd/OpenMonoNerd-Regular-icons.woff2", "OpenMonoKinky/OpenMonoKinky-Regular-latin.woff2"])
+    for (const [, file, version] of urls) {
+      expect(version).toMatch(/^[0-9a-f]{8}$/)
+      expect(version).toBe(versions[file!]!)
+    }
+    // The document's preload and stylesheet links take theirs from the same file.
+    expect(fontUrl("OpenMono/fonts.css")).toBe(`/fonts/OpenMono/fonts.css?v=${versions["OpenMono/fonts.css"]}`)
+    expect(fontUrl("OpenMono/OpenMono-Regular-latin.woff2")).toMatch(/^\/fonts\/OpenMono\/OpenMono-Regular-latin\.woff2\?v=[0-9a-f]{8}$/)
+    const document = read("src/entry-server.tsx")
+    expect(document).toContain("href={fontUrl(`${fonts[0]}/${fonts[0]}-Regular-latin.woff2`)}")
+    expect(document).toContain("href={fontUrl(`${font}/fonts.css`)}")
+    expect(document).not.toMatch(/href=\{`\/fonts\//)
+  })
+
+  test("the cut files, where they are cut, have the hashes of their addresses", () => {
+    const folder = path.join(root, "public", "fonts")
+    if (!existsSync(path.join(folder, "OpenMono", "fonts.css"))) return
+    const hash = (file: string) => new Bun.CryptoHasher("sha256").update(readFileSync(path.join(folder, file))).digest("hex").slice(0, 8)
+    for (const [file, version] of Object.entries(versions)) expect(`${file} ${hash(file)}`).toBe(`${file} ${version}`)
+    // Each style's latin file has the logo, in its unicode-range and under its hash.
+    const css = readFileSync(path.join(folder, "OpenMono", "fonts.css"), "utf8")
+    const rules = css.split("\n").filter((line) => line.startsWith("@font-face"))
+    expect(rules).toHaveLength(styles * 2)
+    for (const rule of rules) {
+      expect(rule).toMatch(/src:url\('OpenMono-\w+-(latin|rest)\.woff2\?v=[0-9a-f]{8}'\)/)
+      expect(rule.includes("U+10C0DE")).toBe(rule.includes("-latin.woff2"))
+    }
+  })
+
+  test("the OpenCode logo is a character of the fonts, in each style's latin file and not among Nerd's icons", () => {
+    expect(logo.codePointAt(0)).toBe(0x10c0de)
+    const script = read("script/fonts.py")
+    expect(script).toContain("LOGO = 0x10C0DE")
+    expect(script).toContain("    (LOGO, LOGO),\n]")
+    expect(script).toContain("ICONS = [(0xE000, 0xF8FF), (0xF0000, LOGO - 1), (LOGO + 1, 0x10FFFF)]")
+    // The Characters grid sets it in the font: no drawing of it there.
+    const grid = read("src/components/openmono.tsx")
+    expect(grid).toContain('<span role="img" aria-label={t("characters.logo")} title={codePoint(logo)}>')
+    expect(grid).not.toContain("<svg viewBox=\"0 0 240 300\"")
+    expect(page()).toContain("`U+10C0DE` draws the OpenCode logo")
+  })
+})
+
+describe("the FAQ", () => {
+  test("\"What is OpenMono?\" comes after who made it and before the other two families", () => {
+    const asked = faq.openmono.map(([question]) => question)
+    expect(asked.slice(asked.indexOf("Who made OpenMono?"), asked.indexOf("What is OpenMono Kinky?") + 1)).toEqual([
+      "Who made OpenMono?",
+      "What is OpenMono?",
+      "What is OpenMono Nerd?",
+      "What is OpenMono Kinky?",
+    ])
+    const answer = markdown(faq.openmono[asked.indexOf("What is OpenMono?")]![1])
+    expect(answer).toBe(
+      `The open source mono font: ${styles} styles in nine weights and five widths, upright and italic, with ${ligatures.length} code ligatures that keep their cells. It is free for anyone. Anomaly made it for OpenCode.`,
+    )
+    // The Markdown has it in the same place.
+    expect(page()).toContain(`### What is OpenMono?\n\n${answer}\n\n### What is OpenMono Nerd?\n`)
   })
 })
 

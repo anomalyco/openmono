@@ -7,6 +7,7 @@ import {
   kinky,
   ligatureGroups,
   ligatures,
+  logo,
   metrics,
   names,
   nerd,
@@ -86,6 +87,8 @@ export function page() {
       ...symbols.map(([name, glyphs]) => `- ${name}: ${glyphs}`),
     ].join("\n"),
     `Also punctuation, currency, letterlike symbols, number forms, and technical and keyboard symbols.`,
+    // The last cell of the page's grid of symbols, since 1.001.
+    `\`U+${logo.codePointAt(0)?.toString(16).toUpperCase()}\` draws the OpenCode logo: a mark in one colour, the text's, one cell wide and as tall as a capital.`,
     ...nerdSection(),
     ...kinkySection(),
     ...download(),

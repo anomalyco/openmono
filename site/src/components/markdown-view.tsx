@@ -1,6 +1,6 @@
-import { createSignal, For, type JSX, Match, onCleanup, Show, Switch } from "solid-js"
+import { For, type JSX, Match, Show, Switch } from "solid-js"
 import { useI18n } from "~/components/i18n"
-import { route, tag } from "~/lib/language"
+import { tag } from "~/lib/language"
 import "./markdown-view.css"
 
 type Block =
@@ -14,54 +14,20 @@ type Block =
 /**
  * The page's Markdown shown as a document, after opencode.ai's Markdown view (its
  * component/site/markdown-view.tsx): every marker stays visible (`#`, `-`, `**`, fences), and links keep their
- * `[text](url)` form but still work. Its bar has the way back, the file (which opens in a new tab) and a button
- * that copies the text. The Markdown is English: a page in another language says so. Loaded when the view is first
- * wanted (lib/view.ts); its styles are markdown-view.css.
+ * `[text](url)` form but still work. It is a centred column under the top bar, which holds the view's controls
+ * (top.tsx): the way back, the file and the button that copies the text. The Markdown is English: a page in
+ * another language says so above the text. Loaded when the view is first wanted (lib/view.ts); its styles are
+ * markdown-view.css.
  */
-export function MarkdownView(props: { source: string; file: string; href: string; onHome: () => void }) {
+export function MarkdownView(props: { source: string; file: string }) {
   const { t, locale } = useI18n()
-  const [copied, setCopied] = createSignal(false)
-  let timer: ReturnType<typeof setTimeout> | undefined
-  onCleanup(() => clearTimeout(timer))
-
-  const copy = () => {
-    void navigator.clipboard.writeText(props.source).then(() => {
-      setCopied(true)
-      clearTimeout(timer)
-      timer = setTimeout(() => setCopied(false), 1500)
-    })
-  }
-
   return (
     <article data-component="markdown-view" aria-label={props.file} lang="en">
-      <header data-slot="bar" lang={tag(locale)}>
-        <nav data-slot="crumbs">
-          <a
-            href={route(locale)}
-            onClick={(event) => {
-              if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-              event.preventDefault()
-              props.onHome()
-            }}
-          >
-            {t("view.home")}
-          </a>
-          <span aria-hidden="true">|</span>
-          <a href={props.href} target="_blank" data-slot="file" aria-current="page">
-            {props.file}
-            <svg data-slot="external" width="6" height="6" viewBox="0 0 6 6" fill="none" aria-hidden="true">
-              <path d="M0 0.5H5.5V6M5.5 0.5L0.25 5.75" stroke="currentColor" />
-            </svg>
-          </a>
-        </nav>
-        {/* The Markdown is the English page's: a page in another language says so. */}
-        <Show when={locale !== "en"}>
-          <p data-slot="note">{t("view.english")}</p>
-        </Show>
-        <button type="button" data-slot="copy" onClick={copy}>
-          <span aria-live="polite">{copied() ? t("copy.copied") : t("view.copy")}</span>
-        </button>
-      </header>
+      <Show when={locale !== "en"}>
+        <p data-slot="note" lang={tag(locale)}>
+          {t("view.english")}
+        </p>
+      </Show>
       <div data-slot="doc">
         <For each={parse(props.source)}>
           {(block) => (

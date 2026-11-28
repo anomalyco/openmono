@@ -7,7 +7,7 @@ import { Footer } from "~/components/footer"
 import { families, type Family } from "~/lib/families"
 import { Copy } from "~/design/copy"
 import { markdownPath } from "~/lib/site"
-import { markdown, markdownShortcut, markdownView, restoreMarkdown, toggleMarkdown } from "~/lib/view"
+import { markdown, markdownShortcut, markdownView, restoreMarkdown } from "~/lib/view"
 
 /** A family's page: its head, the top bar, the sections and the footer. */
 export function Page(props: { family: Family; children: JSX.Element }) {
@@ -33,13 +33,7 @@ export function Page(props: { family: Family; children: JSX.Element }) {
         {/* The page as its Markdown, the text of /index.md (lib/view.ts): loaded when first wanted. */}
         <Show when={markdown() && markdownView()}>
           {(view) => (
-            <Dynamic
-              component={view().MarkdownView}
-              source={view().source}
-              file={markdownPath.slice(1)}
-              href={markdownPath}
-              onHome={() => markdown() && toggleMarkdown()}
-            />
+            <Dynamic component={view().MarkdownView} source={view().source} file={markdownPath.slice(1)} />
           )}
         </Show>
       </main>
