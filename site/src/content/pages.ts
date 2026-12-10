@@ -56,7 +56,7 @@ export const copy = {
       icons: `${n.icons} icons from the sets that Nerd Fonts collects: Powerline, git, file types, systems, weather and status. Every one fits its cell.`,
       terminal:
         "Every character is one cell, so columns hold. That includes the arrows and the ellipsis, which are two cells wide in OpenMono.",
-      styles: "Four styles for the terminal: Regular, Bold, Italic and Bold Italic. The letters and the ligatures are OpenMono's.",
+      styles: "Eight styles for the terminal: Regular, Medium, SemiBold and Bold, each with its italic. The letters and the ligatures are OpenMono's.",
     },
   },
   kinky: {

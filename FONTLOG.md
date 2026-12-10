@@ -170,8 +170,17 @@ that the plan sets.
 ### OpenMono Nerd
 
 OpenMono with the Nerd Fonts icons, made with the Nerd Fonts patcher v3.5.1:
-10,876 icons, each one cell wide, after OpenMono's own glyphs. Four styles:
-Regular, Bold, Italic and Bold Italic.
+10,876 icons, each one cell wide, after OpenMono's own glyphs. Eight styles:
+Regular, Medium, SemiBold, Bold, Italic, Medium Italic, SemiBold Italic and
+Bold Italic.
+
+- Iosevka draws Medium (500) and SemiBold (600) natively, with the same
+  terminal spacing as the other styles. Every character and every icon is
+  one cell wide.
+- The family name of all eight is `OpenMono Nerd`, and the style names are
+  Medium and SemiBold. For apps that know only four styles in a family,
+  Medium is also in the family `OpenMono Nerd Medium`, and SemiBold in
+  `OpenMono Nerd SemiBold`.
 
 Every character is one cell wide. OpenMono draws 341 characters two cells
 wide: the arrows, `…`, `—`, `‰`, `●`, `■`, `▶`, `∞`, `∑`, other geometric

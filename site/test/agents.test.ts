@@ -44,7 +44,7 @@ describe("facts", () => {
 
   test("the hero's counts", () => {
     expect(pages.openmono.counts).toEqual([["styles", "90"], ["weights", "9"], ["widths", "5"], ["ligatures", "55"], ["alternates", "4"], ["characters", "3,527"]])
-    expect(pages.nerd.counts).toEqual([["icons", "10,876"], ["icon sets", "16"], ["characters", "14,429"], ["styles", "4"], ["ligatures", "55"], ["cell each", "1"]])
+    expect(pages.nerd.counts).toEqual([["icons", "10,876"], ["icon sets", "16"], ["characters", "14,429"], ["styles", "8"], ["ligatures", "55"], ["cell each", "1"]])
     expect(pages.kinky.counts).toEqual([["letters with a kink", "11"], ["styles", "90"], ["weights", "9"], ["widths", "5"], ["ligatures", "55"], ["characters", "3,527"]])
   })
 })

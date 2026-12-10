@@ -115,7 +115,11 @@ def main():
 
 def family_jobs(family, icons):
     styles = (
-        [("Regular", 400, "100%", "normal"), ("Bold", 700, "100%", "normal"), ("Italic", 400, "100%", "italic"), ("BoldItalic", 700, "100%", "italic")]
+        [
+            (style_name("", weight, italic), value, "100%", "italic" if italic else "normal")
+            for weight, value in WEIGHTS[3:7]
+            for italic in (False, True)
+        ]
         if family == "OpenMonoNerd"
         else [
             (style_name(width, weight, italic), value, stretch, "italic" if italic else "normal")

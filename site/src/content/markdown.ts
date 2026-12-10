@@ -133,7 +133,7 @@ const ligaturesSection = (sentence: string) => [
   `The strict \`===\`, \`!==\` and \`!===\` have three lines, so they never look like \`==\` and \`!=\`. These stay plain, so code reads as typed: ${spans(plain)}. The same feature draws some pairs of punctuation closer together, such as ${spans(closer)}.`,
 ]
 
-/** OpenMono Nerd: what it is, its counts, the icons, the terminal and its four styles. */
+/** OpenMono Nerd: what it is, its counts, the icons, the terminal and its eight styles. */
 const nerdSection = () => [
   `## OpenMono Nerd`,
   `${pages.nerd.lead} OpenMono Nerd is OpenMono with the [Nerd Fonts](https://www.nerdfonts.com) icons. Prompts, git tools, file lists and status bars draw with these icons. Its family name is \`OpenMono Nerd\`.`,
@@ -152,7 +152,7 @@ const nerdSection = () => [
     ["Style", "CSS", "File"],
     nerd.styles.map((style) => [
       style,
-      `\`font-weight: ${style.startsWith("Bold") ? 700 : 400}; font-style: ${style.endsWith("Italic") ? "italic" : "normal"}\``,
+      `\`font-weight: ${weights.find(([name]) => style.startsWith(name))?.[1] ?? 400}; font-style: ${style.endsWith("Italic") ? "italic" : "normal"}\``,
       `\`OpenMonoNerd-${style.replace(" ", "")}.ttf\``,
     ]),
   ),
