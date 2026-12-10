@@ -167,6 +167,29 @@ dots stay a little heavier than the Regular's ratio to the stem, so they
 stay visible at small sizes. Regular and heavier weights keep the sizes
 that the plan sets.
 
+### The 6 and the 9
+
+Iosevka ends the open stroke of `6` (at the top) and of `9` (at the bottom)
+in a pointed terminal. Its corner reaches the overshoot of the round
+strokes: 698 units, over a cap height of 690, and −8 units, under the
+baseline. FreeType's autohinter moves the round tops to the cap height, but
+not this corner. So at small sizes, on Linux and in some terminals, `6` rose
+1 or 2 pixels above the other figures, and `9` went 1 pixel below the
+baseline.
+
+From 1.002, the corner of the terminal is on the cap height in `6` and on
+the baseline in `9`, and the stroke arrives level at it. The autohinter
+then treats it as an edge and puts it on the line.
+
+- This changes three glyphs in each style: `6`, `9` and a second form of
+  `6`. The superscript, subscript and old-style figures do not change.
+- We measured each style at each size from 9 to 32 pixels. In 1.001, 1,862
+  of these 2,160 cases were off in OpenMono, and the same in OpenMono Kinky.
+  In OpenMono Nerd, 80 of 96 were off. In 1.002, no case is off in any
+  family.
+- CoreText (macOS) does not use the autohinter, and drew the figures on the
+  lines before.
+
 ### OpenMono Nerd
 
 OpenMono with the Nerd Fonts icons, made with the Nerd Fonts patcher v3.5.1:
