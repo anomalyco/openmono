@@ -84,6 +84,15 @@ const openmonoQuestions = {
     question: "Which family do I use where?",
     answer: "OpenMono in your editor and OpenMono Nerd in your terminal. The Download button gets all three families in one zip.",
   },
+  overlap: {
+    question: "Why do some symbols overlap in my terminal?",
+    answer: `OpenMono and OpenMono Kinky draw some symbols two cells wide, such as \`➜\`, \`∑\`, \`○\` and \`◈\`. That suits
+    an editor. A terminal gives each character one cell, so these symbols overlap the next character. In a terminal,
+    use OpenMono Nerd: every character in it is one cell wide.
+
+    Circled letters such as \`Ⓧ\` are in no OpenMono family. Your terminal draws them from another font, so their
+    width depends on that font.`,
+  },
   ligatures: {
     question: "How do I turn the ligatures off?",
     answer: `The ${n.ligatures} ligatures are in \`calt\` and are on by default. Set \`"calt" 0\` to turn them off, for

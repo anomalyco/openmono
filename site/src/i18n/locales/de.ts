@@ -276,6 +276,10 @@ Wenn dir Iosevka gefällt, wie sie ist, nimm Iosevka. OpenMono ist eine Konfigur
     "OpenMono mit einem kleinen Kink: Bögen, Schweife und Schleifen. Elf Buchstaben haben alternative Formen als Standard. Die {{styles}} Schnitte, die Zellen und die Ligaturen sind dieselben, und sie lässt sich neben OpenMono installieren.",
   "faq.where.question": "Welche Familie nutze ich wo?",
   "faq.where.answer": "OpenMono im Editor und OpenMono Nerd im Terminal. Der Download-Button lädt alle drei Familien in einem Zip.",
+  "faq.overlap.question": "Warum überlappen manche Symbole in meinem Terminal?",
+  "faq.overlap.answer": `OpenMono und OpenMono Kinky zeichnen manche Symbole zwei Zellen breit, etwa \`➜\`, \`∑\`, \`○\` und \`◈\`. Das passt zu einem Editor. Ein Terminal gibt jedem Zeichen eine Zelle, also überlappen diese Symbole das nächste Zeichen. Nimm im Terminal OpenMono Nerd: Darin ist jedes Zeichen eine Zelle breit.
+
+Umkreiste Buchstaben wie \`Ⓧ\` sind in keiner OpenMono-Familie. Dein Terminal zeichnet sie aus einer anderen Schrift, also hängt ihre Breite von dieser Schrift ab.`,
   "faq.ligatures.question": "Wie schalte ich die Ligaturen aus?",
   "faq.ligatures.answer":
     'Die {{ligatures}} Ligaturen stecken in `calt` und sind standardmäßig an. Mit `"calt" 0` schaltest du sie aus, zum Beispiel mit `font-feature-settings: "calt" 0` in CSS.',

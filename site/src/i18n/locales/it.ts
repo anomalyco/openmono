@@ -145,6 +145,10 @@ export default {
   "faq.where.question": "Quale famiglia devo usare e dove?",
   "faq.where.answer":
     "OpenMono nell'editor e OpenMono Nerd nel terminale. Il pulsante Scarica offre tutte e tre le famiglie in un unico file zip.",
+  "faq.overlap.question": "Perché alcuni simboli si sovrappongono nel mio terminale?",
+  "faq.overlap.answer": `OpenMono e OpenMono Kinky disegnano alcuni simboli larghi due celle, come \`➜\`, \`∑\`, \`○\` e \`◈\`. Questo va bene in un editor. Un terminale dà una cella a ogni carattere, quindi questi simboli si sovrappongono al carattere successivo. Nel terminale, usa OpenMono Nerd: ogni suo carattere è largo una cella.
+
+Le lettere cerchiate come \`Ⓧ\` non sono in nessuna famiglia OpenMono. Il terminale le disegna con un altro font, quindi la loro larghezza dipende da quel font.`,
   "faq.ligatures.question": "Come disattivo le legature?",
   "faq.ligatures.answer":
     "Le {{ligatures}} legature si trovano in `calt` e sono attive per impostazione predefinita. Imposta `\"calt\" 0` per disattivarle, ad esempio `font-feature-settings: \"calt\" 0` in CSS.",

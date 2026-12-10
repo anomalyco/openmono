@@ -145,6 +145,10 @@ export default {
   "faq.where.question": "Gdzie używać której rodziny?",
   "faq.where.answer":
     "OpenMono w edytorze, a OpenMono Nerd w terminalu. Przycisk Pobierz zawiera wszystkie trzy rodziny w jednym pliku zip.",
+  "faq.overlap.question": "Dlaczego niektóre symbole nachodzą na siebie w moim terminalu?",
+  "faq.overlap.answer": `OpenMono i OpenMono Kinky rysują niektóre symbole na dwie komórki, na przykład \`➜\`, \`∑\`, \`○\` i \`◈\`. To pasuje do edytora. Terminal daje każdemu znakowi jedną komórkę, więc te symbole nachodzą na następny znak. W terminalu używaj OpenMono Nerd: każdy znak zajmuje w nim jedną komórkę.
+
+Litery w kółkach, takie jak \`Ⓧ\`, nie występują w żadnej rodzinie OpenMono. Terminal rysuje je innym fontem, więc ich szerokość zależy od tego fontu.`,
   "faq.ligatures.question": "Jak wyłączyć ligatury?",
   "faq.ligatures.answer":
     "{{ligatures}} ligatur znajduje się w `calt` i jest domyślnie włączonych. Aby je wyłączyć, ustaw `\"calt\" 0`, na przykład `font-feature-settings: \"calt\" 0` w CSS.",

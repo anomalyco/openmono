@@ -145,6 +145,10 @@ export default {
   "faq.where.question": "Hvilken familie bruker jeg hvor?",
   "faq.where.answer":
     "OpenMono i editoren og OpenMono Nerd i terminalen. Last ned-knappen henter alle tre familiene i én zip-fil.",
+  "faq.overlap.question": "Hvorfor overlapper noen symboler i terminalen min?",
+  "faq.overlap.answer": `OpenMono og OpenMono Kinky tegner noen symboler to celler brede, som \`➜\`, \`∑\`, \`○\` og \`◈\`. Det passer i en editor. En terminal gir hvert tegn én celle, så disse symbolene overlapper neste tegn. Bruk OpenMono Nerd i terminalen: Der er hvert tegn én celle bredt.
+
+Bokstaver i sirkler, som \`Ⓧ\`, finnes ikke i noen OpenMono-familie. Terminalen tegner dem med en annen skrift, så bredden deres avhenger av den skriften.`,
   "faq.ligatures.question": "Hvordan slår jeg av ligaturene?",
   "faq.ligatures.answer":
     "De {{ligatures}} ligaturene ligger i `calt` og er på som standard. Angi `\"calt\" 0` for å slå dem av, for eksempel `font-feature-settings: \"calt\" 0` i CSS.",

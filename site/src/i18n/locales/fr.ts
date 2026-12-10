@@ -273,6 +273,10 @@ export default {
   "faq.where.question": "Quelle famille utiliser et où ?",
   "faq.where.answer":
     "OpenMono dans votre éditeur et OpenMono Nerd dans votre terminal. Le bouton Télécharger fournit les trois familles dans un même zip.",
+  "faq.overlap.question": "Pourquoi certains symboles se chevauchent-ils dans mon terminal ?",
+  "faq.overlap.answer": `OpenMono et OpenMono Kinky dessinent certains symboles sur deux cellules, comme \`➜\`, \`∑\`, \`○\` et \`◈\`. Cela convient à un éditeur. Un terminal donne une cellule à chaque caractère, donc ces symboles chevauchent le caractère suivant. Dans un terminal, utilisez OpenMono Nerd : chaque caractère y occupe une cellule.
+
+Les lettres cerclées comme \`Ⓧ\` ne sont dans aucune famille OpenMono. Votre terminal les dessine avec une autre police, donc leur largeur dépend de cette police.`,
   "faq.ligatures.question": "Comment désactiver les ligatures ?",
   "faq.ligatures.answer":
     "Les {{ligatures}} ligatures se trouvent dans `calt` et sont activées par défaut. Définissez `\"calt\" 0` pour les désactiver, par exemple `font-feature-settings: \"calt\" 0` dans CSS.",
