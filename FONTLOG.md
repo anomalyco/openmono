@@ -269,6 +269,17 @@ OpenMono Kinky has the same features as OpenMono, without `cv01` to `cv04`.
 
 ## Version history
 
+### 1.002 (2026-12)
+
+- `6` and `9` sit on the lines at small sizes. Their pointed terminals now
+  stop on the cap height and the baseline, so FreeType's autohinter no
+  longer puts `6` 1 or 2 pixels too high and `9` 1 pixel too low (#15).
+- The TTF files have glyph names, so kitty draws the ligatures, such as
+  `!=` and `->`, as one sign (#16).
+- OpenMono Nerd has four more styles: Medium, SemiBold, Medium Italic and
+  SemiBold Italic (#13). It now has eight.
+- Every other character draws as in 1.001.
+
 ### 1.001 (2026-11)
 
 - The OpenCode logo at U+10C0DE, in every style of OpenMono, OpenMono Nerd
