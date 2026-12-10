@@ -266,6 +266,10 @@ The same feature moves some other pairs of punctuation a little closer, such
 as `//`, `??` and `?.`. A checkbox with a capital X, `- [X]`, draws the
 checked box too.
 
+kitty shows the ligatures from 1.002. It reads the glyph names in the TTF
+files to find the parts of each ligature. To turn them off in kitty, use
+`disable_ligatures always`.
+
 ## Alternates
 
 <picture>

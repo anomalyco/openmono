@@ -190,6 +190,21 @@ then treats it as an edge and puts it on the line.
 - CoreText (macOS) does not use the autohinter, and drew the figures on the
   lines before.
 
+### Glyph names
+
+From 1.002, the TTF files have glyph names (a `post` table of format 2),
+with Iosevka's names. kitty needs them: a ligature's parts have names that
+end in `.join-l`, `.join-m` and `.join-r`, and kitty reads these names to
+know which glyphs make one ligature. Without the names, kitty drew `!=` as a
+slash and an equals sign side by side, and the same for `->`, `=>`, `<=`,
+`==` and `!==`.
+
+- Tested in kitty 0.32.2 on Linux, with OpenMono and OpenMono Nerd.
+- The WOFF2 files have no glyph names. Browsers do not use them.
+- The names make each TTF file about 6% larger. The 90 OpenMono files go
+  from 101 MB to 107 MB, and each OpenMono Nerd file from about 3.3 MB to
+  3.5 MB.
+
 ### OpenMono Nerd
 
 OpenMono with the Nerd Fonts icons, made with the Nerd Fonts patcher v3.5.1:
