@@ -1,0 +1,11 @@
+pkgbase = ttf-openmono
+	pkgdesc = Monospace font family for code and terminals, with code ligatures, in 9 weights and 5 widths
+	pkgver = 1.001
+	pkgrel = 1
+	url = https://openmono.com
+	arch = any
+	license = OFL-1.1
+	source = https://github.com/anomalyco/openmono/releases/download/v1.001/OpenMono-1.001.zip
+	sha256sums = 9432b508cb1e7a839262616e6967c58cdafcf18d1ef6dba46d11ac3695637477
+
+pkgname = ttf-openmono

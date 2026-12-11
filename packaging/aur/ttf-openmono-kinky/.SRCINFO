@@ -1,0 +1,11 @@
+pkgbase = ttf-openmono-kinky
+	pkgdesc = Monospace font family, OpenMono with eleven alternate letters as the defaults
+	pkgver = 1.001
+	pkgrel = 1
+	url = https://openmono.com
+	arch = any
+	license = OFL-1.1
+	source = https://github.com/anomalyco/openmono/releases/download/v1.001/OpenMonoKinky-1.001.zip
+	sha256sums = b054472f69770da0dc687c1cf8f7cffefff57025dc11235cfee365725578a796
+
+pkgname = ttf-openmono-kinky

@@ -398,12 +398,14 @@ names, the ligature rules, the four optional letters and the WOFF2 files.
 | [`fonts/`](fonts/) | The compiled fonts, TTF and WOFF2 |
 | [`specimen/`](specimen/) | The specimen page. It loads the fonts from `fonts/` |
 | [`images/`](images/) | The README images. `images/src/render.sh` makes them again |
+| [`packaging/`](packaging/) | The Homebrew casks and the AUR packages. [`packaging/README.md`](packaging/README.md) tells how to update and publish them |
 | [`site/`](site/) | The website, [openmono.com](https://openmono.com) (SolidStart, run with Bun). In `site/`, `bun install`, then `bun run dev` to run it or `bun run build` to build it into `site/.output`. Both cut the web fonts first, with `uvx` or Python 3. A push to `dev` deploys it to dev.openmono.com (Anomaly only), and `production` deploys it to openmono.com: see `.github/workflows/deploy.yml` |
 | [`FONTLOG.md`](FONTLOG.md) | The design notes and the version history |
 
 To make a release, push a tag such as `v1.000`. The release workflow zips
 each family (TTF, WOFF2 and `OFL.txt`; for OpenMono Nerd also `NERD-FONTS.md`
 and the `licenses` folder) and attaches the zip files to a GitHub release.
+Then update the packages. See [`packaging/README.md`](packaging/README.md).
 
 ## Credits
 
