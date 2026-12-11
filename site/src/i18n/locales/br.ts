@@ -134,6 +134,10 @@ export default {
   "faq.kinky.answer": "OpenMono com um toque diferente: curvas, caudas e laços. Onze letras têm formas alternativas como padrão. Os {{styles}} estilos, as células e as ligaturas são iguais, e ela é instalada ao lado de OpenMono.",
   "faq.where.question": "Qual família devo usar em cada lugar?",
   "faq.where.answer": "OpenMono no editor e OpenMono Nerd no terminal. O botão Baixar obtém as três famílias em um único zip.",
+  "faq.overlap.question": "Por que alguns símbolos se sobrepõem no meu terminal?",
+  "faq.overlap.answer": `OpenMono e OpenMono Kinky desenham alguns símbolos com duas células de largura, como \`➜\`, \`∑\`, \`○\` e \`◈\`. Isso funciona bem em um editor. Um terminal dá uma célula a cada caractere, então esses símbolos se sobrepõem ao caractere seguinte. No terminal, use OpenMono Nerd: nela, cada caractere ocupa uma célula.
+
+Letras em círculo como \`Ⓧ\` não estão em nenhuma família OpenMono. Seu terminal as desenha com outra fonte, então a largura delas depende dessa fonte.`,
   "faq.ligatures.question": "Como desativo as ligaturas?",
   "faq.ligatures.answer": "As {{ligatures}} ligaturas ficam em `calt` e são ativadas por padrão. Defina `\"calt\" 0` para desativá-las, por exemplo, `font-feature-settings: \"calt\" 0` no CSS.",
   "faq.width.question": "Como uso uma largura menor?",

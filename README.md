@@ -136,7 +136,8 @@ width, use the width in the name, for example `OpenMono Condensed`.
 
 In a terminal, use [OpenMono Nerd](#openmono-nerd). Every character in it
 is one cell wide. In OpenMono, the arrows and some other symbols are two
-cells wide, which suits an editor.
+cells wide, which suits an editor. See
+[If symbols overlap in your terminal](#if-symbols-overlap-in-your-terminal).
 
 ### VS Code
 
@@ -176,6 +177,22 @@ font-feature = cv04
 # No ligatures:
 # font-feature = -calt
 ```
+
+### If symbols overlap in your terminal
+
+OpenMono and OpenMono Kinky draw 341 characters two cells wide. Examples
+are arrows such as `➜`, math signs such as `∑`, and geometric shapes such as
+`○ ▢ △ ◈`. A terminal gives each character one cell, so these symbols
+overlap the next character. This is by design: the two-cell forms are for
+editors.
+
+To fix it, set your terminal font to OpenMono Nerd. It is the terminal
+version of OpenMono, as Iosevka Term is of Iosevka. In OpenMono Nerd, every
+character is one cell wide, including `➜ ∑ ○ ▢ △ ◈`.
+
+The circled and squared letters, such as `Ⓧ`, `Ⓨ` and `🅇`, are in no
+OpenMono family. Your terminal draws them from a fallback font, so their
+width depends on that font.
 
 ## Styles
 

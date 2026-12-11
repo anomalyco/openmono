@@ -145,6 +145,10 @@ export default {
   "faq.where.question": "Hangi aileyi nerede kullanmalıyım?",
   "faq.where.answer":
     "Editörünüzde OpenMono, terminalinizde OpenMono Nerd kullanın. İndir düğmesi üç aileyi tek bir zip içinde indirir.",
+  "faq.overlap.question": "Terminalimde bazı simgeler neden üst üste biniyor?",
+  "faq.overlap.answer": `OpenMono ve OpenMono Kinky bazı simgeleri iki hücre genişliğinde çizer; örneğin \`➜\`, \`∑\`, \`○\` ve \`◈\`. Bu bir editöre uygundur. Terminal her karaktere bir hücre verir, bu yüzden bu simgeler sonraki karakterin üstüne biner. Terminalde OpenMono Nerd kullanın: Onda her karakter bir hücre genişliğindedir.
+
+\`Ⓧ\` gibi daire içindeki harfler hiçbir OpenMono ailesinde yoktur. Terminaliniz onları başka bir fonttan çizer, bu yüzden genişlikleri o fonta bağlıdır.`,
   "faq.ligatures.question": "Ligatürleri nasıl kapatabilirim?",
   "faq.ligatures.answer":
     "{{ligatures}} ligatür `calt` içindedir ve varsayılan olarak açıktır. Kapatmak için `\"calt\" 0` ayarını kullanın; örneğin CSS içinde `font-feature-settings: \"calt\" 0`.",
