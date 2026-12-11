@@ -129,8 +129,8 @@ const nerdQuestions = {
   different: {
     question: "How is it different from OpenMono?",
     answer: `It adds the icons, and every character is one cell wide, so columns hold in a terminal. It comes in
-    ${n.nerdStyles} styles: Regular, Bold, Italic and Bold Italic. The letters and the ligatures are
-    OpenMono's.`,
+    ${n.nerdStyles} styles: Regular, Medium, SemiBold and Bold, each with its italic. The letters and the
+    ligatures are OpenMono's.`,
   },
   ligatures: {
     question: "How do I turn the ligatures off?",

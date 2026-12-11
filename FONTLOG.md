@@ -167,11 +167,58 @@ dots stay a little heavier than the Regular's ratio to the stem, so they
 stay visible at small sizes. Regular and heavier weights keep the sizes
 that the plan sets.
 
+### The 6 and the 9
+
+Iosevka ends the open stroke of `6` (at the top) and of `9` (at the bottom)
+in a pointed terminal. Its corner reaches the overshoot of the round
+strokes: 698 units, over a cap height of 690, and −8 units, under the
+baseline. FreeType's autohinter moves the round tops to the cap height, but
+not this corner. So at small sizes, on Linux and in some terminals, `6` rose
+1 or 2 pixels above the other figures, and `9` went 1 pixel below the
+baseline.
+
+From 1.002, the corner of the terminal is on the cap height in `6` and on
+the baseline in `9`, and the stroke arrives level at it. The autohinter
+then treats it as an edge and puts it on the line.
+
+- This changes three glyphs in each style: `6`, `9` and a second form of
+  `6`. The superscript, subscript and old-style figures do not change.
+- We measured each style at each size from 9 to 32 pixels. In 1.001, 1,862
+  of these 2,160 cases were off in OpenMono, and the same in OpenMono Kinky.
+  In OpenMono Nerd, 80 of 96 were off. In 1.002, no case is off in any
+  family.
+- CoreText (macOS) does not use the autohinter, and drew the figures on the
+  lines before.
+
+### Glyph names
+
+From 1.002, the TTF files have glyph names (a `post` table of format 2),
+with Iosevka's names. kitty needs them: a ligature's parts have names that
+end in `.join-l`, `.join-m` and `.join-r`, and kitty reads these names to
+know which glyphs make one ligature. Without the names, kitty drew `!=` as a
+slash and an equals sign side by side, and the same for `->`, `=>`, `<=`,
+`==` and `!==`.
+
+- Tested in kitty 0.32.2 on Linux, with OpenMono and OpenMono Nerd.
+- The WOFF2 files have no glyph names. Browsers do not use them.
+- The names make each TTF file about 6% larger. The 90 OpenMono files go
+  from 101 MB to 107 MB, and each OpenMono Nerd file from about 3.3 MB to
+  3.5 MB.
+
 ### OpenMono Nerd
 
 OpenMono with the Nerd Fonts icons, made with the Nerd Fonts patcher v3.5.1:
-10,876 icons, each one cell wide, after OpenMono's own glyphs. Four styles:
-Regular, Bold, Italic and Bold Italic.
+10,876 icons, each one cell wide, after OpenMono's own glyphs. Eight styles:
+Regular, Medium, SemiBold, Bold, Italic, Medium Italic, SemiBold Italic and
+Bold Italic.
+
+- Iosevka draws Medium (500) and SemiBold (600) natively, with the same
+  terminal spacing as the other styles. Every character and every icon is
+  one cell wide.
+- The family name of all eight is `OpenMono Nerd`, and the style names are
+  Medium and SemiBold. For apps that know only four styles in a family,
+  Medium is also in the family `OpenMono Nerd Medium`, and SemiBold in
+  `OpenMono Nerd SemiBold`.
 
 Every character is one cell wide. OpenMono draws 341 characters two cells
 wide: the arrows, `…`, `—`, `‰`, `●`, `■`, `▶`, `∞`, `∑`, other geometric
@@ -221,6 +268,17 @@ These eleven alternates are its default shapes:
 OpenMono Kinky has the same features as OpenMono, without `cv01` to `cv04`.
 
 ## Version history
+
+### 1.002 (2026-12)
+
+- `6` and `9` sit on the lines at small sizes. Their pointed terminals now
+  stop on the cap height and the baseline, so FreeType's autohinter no
+  longer puts `6` 1 or 2 pixels too high and `9` 1 pixel too low (#15).
+- The TTF files have glyph names, so kitty draws the ligatures, such as
+  `!=` and `->`, as one sign (#16).
+- OpenMono Nerd has four more styles: Medium, SemiBold, Medium Italic and
+  SemiBold Italic (#13). It now has eight.
+- Every other character draws as in 1.001.
 
 ### 1.001 (2026-11)
 

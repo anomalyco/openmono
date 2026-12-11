@@ -3145,13 +3145,13 @@ footer [data-slot="sentence"] a {
 @font-face {
   font-family: "OpenMono Nerd Sample";
   /* The query is a hash of the file's bytes, written here by script/fonts.py: a browser never keeps an older cut. */
-  src: url("/fonts/OpenMonoNerd/OpenMonoNerd-Regular-icons.woff2?v=4ecd695b") format("woff2");
+  src: url("/fonts/OpenMonoNerd/OpenMonoNerd-Regular-icons.woff2?v=8d5a4896") format("woff2");
   font-display: swap;
 }
 
 @font-face {
   font-family: "OpenMono Kinky Sample";
-  src: url("/fonts/OpenMonoKinky/OpenMonoKinky-Regular-latin.woff2?v=7dbda618") format("woff2");
+  src: url("/fonts/OpenMonoKinky/OpenMonoKinky-Regular-latin.woff2?v=ff6da5d6") format("woff2");
   font-display: swap;
 }
 

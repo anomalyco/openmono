@@ -266,6 +266,10 @@ The same feature moves some other pairs of punctuation a little closer, such
 as `//`, `??` and `?.`. A checkbox with a capital X, `- [X]`, draws the
 checked box too.
 
+kitty shows the ligatures from 1.002. It reads the glyph names in the TTF
+files to find the parts of each ligature. To turn them off in kitty, use
+`disable_ligatures always`.
+
 ## Alternates
 
 <picture>
@@ -307,13 +311,14 @@ OpenMono Nerd also has the symbols that OpenCode's terminal interface draws:
 status marks such as `✓`, `✗` and `⚠`, tool icons, and the block graphics of
 its spinner. Each is one cell wide, so they don't fall back to another font.
 
-It comes in four styles: Regular, Bold, Italic and Bold Italic. Download
+It comes in eight styles: Regular, Medium, SemiBold, Bold, Italic, Medium
+Italic, SemiBold Italic and Bold Italic. Download
 `OpenMonoNerd-<version>.zip` from the
 [latest release](https://github.com/anomalyco/openmono/releases/latest).
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="images/nerd-icons-light.png">
-  <img alt="OpenMono Nerd in numbers: 10,876 icons, 16 icon sets, 4 styles, one cell each. Then a sample of the icons: Powerline, git, file types, systems and status" src="images/nerd-icons-dark.png">
+  <img alt="OpenMono Nerd in numbers: 10,876 icons, 16 icon sets, 8 styles, one cell each. Then a sample of the icons: Powerline, git, file types, systems and status" src="images/nerd-icons-dark.png">
 </picture>
 
 Set it as your terminal font. The family name is `OpenMono Nerd`.
@@ -333,6 +338,18 @@ Kinky, because those draw some symbols two cells wide.
 To turn the ligatures off in the terminal, use `font-feature = -calt` in
 Ghostty, `disable_ligatures always` in kitty, or
 `harfbuzz_features = { "calt=0" }` in WezTerm.
+
+For a heavier text, use Medium or SemiBold (CSS weights 500 and 600). The
+family name stays `OpenMono Nerd`. Set the style:
+
+| Terminal | Setting |
+|-|-|
+| Ghostty | `font-family = OpenMono Nerd` and `font-style = Medium` |
+| kitty | `font_family family="OpenMono Nerd" style=Medium` |
+| WezTerm | `config.font = wezterm.font("OpenMono Nerd", { weight = "Medium" })` |
+
+Some apps show only four styles in each family. In them, Medium is in the
+family `OpenMono Nerd Medium`, and SemiBold is in `OpenMono Nerd SemiBold`.
 
 [OpenCode](https://opencode.ai) in a terminal, set in OpenMono Nerd:
 

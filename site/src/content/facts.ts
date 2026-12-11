@@ -99,7 +99,7 @@ export const symbols = [
   ["Signs", "€£¥¢₹₽₩₿§¶†‡•…°‰©"],
 ] as const
 
-/** OpenMono Nerd: the icons, the sets they come from and its four styles. */
+/** OpenMono Nerd: the icons, the sets they come from and its eight styles. */
 export const nerd = {
   icons: 10876,
   sets: [
@@ -120,7 +120,7 @@ export const nerd = {
     "Seti-UI",
     "Weather Icons",
   ],
-  styles: ["Regular", "Bold", "Italic", "Bold Italic"],
+  styles: ["Regular", "Medium", "SemiBold", "Bold", "Italic", "Medium Italic", "SemiBold Italic", "Bold Italic"],
 }
 
 /** OpenMono Kinky: the eleven letters that change, and what each becomes. */

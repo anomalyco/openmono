@@ -8,8 +8,12 @@
      nerd-icons.json maps the Nerd Fonts glyph names used here to their code points. -->
 <style>
   @font-face { font-family: "Nerd"; src: url("../../fonts/OpenMonoNerd/woff2/OpenMonoNerd-Regular.woff2") format("woff2"); font-weight: 400; font-display: block; }
+  @font-face { font-family: "Nerd"; src: url("../../fonts/OpenMonoNerd/woff2/OpenMonoNerd-Medium.woff2") format("woff2"); font-weight: 500; font-display: block; }
+  @font-face { font-family: "Nerd"; src: url("../../fonts/OpenMonoNerd/woff2/OpenMonoNerd-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: block; }
   @font-face { font-family: "Nerd"; src: url("../../fonts/OpenMonoNerd/woff2/OpenMonoNerd-Bold.woff2") format("woff2"); font-weight: 700; font-display: block; }
   @font-face { font-family: "Nerd"; src: url("../../fonts/OpenMonoNerd/woff2/OpenMonoNerd-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: block; }
+  @font-face { font-family: "Nerd"; src: url("../../fonts/OpenMonoNerd/woff2/OpenMonoNerd-MediumItalic.woff2") format("woff2"); font-weight: 500; font-style: italic; font-display: block; }
+  @font-face { font-family: "Nerd"; src: url("../../fonts/OpenMonoNerd/woff2/OpenMonoNerd-SemiBoldItalic.woff2") format("woff2"); font-weight: 600; font-style: italic; font-display: block; }
   @font-face { font-family: "Nerd"; src: url("../../fonts/OpenMonoNerd/woff2/OpenMonoNerd-BoldItalic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: block; }
 
   /* Dark: the page, the surfaces and the lines are GitHub's dark theme, so the images have no visible edge in a
@@ -170,7 +174,8 @@
         '<div class="stats">' +
           '<div><div class="num">10,876</div><div class="label">Icons</div><div class="demo">' + some([['fa-apple', 'm'], ['dev-git_branch', 'r'], ['fa-folder', 'b'], ['dev-rust', 'o'], ['seti-typescript', 'b'], ['dev-docker', 'c'], ['fa-bolt', 'y']]) + '</div></div>' +
           '<div><div class="num">16</div><div class="label">Icon sets</div><div class="demo">' + some([['pl-branch', 'g'], ['dev-python', 'y'], ['oct-diff', 'p'], ['fa-database', 'o'], ['seti-json', 'y'], ['fa-linux', 'm'], ['fa-heart', 'r']]) + '</div></div>' +
-          '<div><div class="num">4</div><div class="label">Styles</div><div class="demo">Aa <em>Aa</em> <b>Aa</b> <b><em>Aa</em></b></div></div>' +
+          '<div><div class="num">8</div><div class="label">Styles</div><div class="demo">' + [400, 500, 600, 700].map(function (w) { return '<span style="font-weight:' + w + '">Aa</span>'; }).join(' ') + '\n' +
+            [400, 500, 600, 700].map(function (w) { return '<em style="font-weight:' + w + '">Aa</em>'; }).join(' ') + '</div></div>' +
           '<div><div class="num">1</div><div class="label">Cell each</div><div class="demo">' + prompt([['blue', ic('fa-folder') + ' ~'], ['green', ic('dev-git_branch') + ' main'], ['purple', ic('fa-tag') + ' v1']]) + '</div></div>' +
         '</div>' +
         '<div class="sub label"><span><b>A sample</b></span><span>40 of 10,876 icons, by what they are for</span></div>' +
