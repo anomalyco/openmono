@@ -27,7 +27,7 @@ jobs:
             done
           }
           check OpenMono 90
-          check OpenMonoNerd 4
+          check OpenMonoNerd 8
           check OpenMonoKinky 90
           test -s fonts/OpenMonoNerd/NERD-FONTS.md || { echo "::error::fonts/OpenMonoNerd/NERD-FONTS.md is missing or empty."; exit 1; }
           for set in codicons devicons fira-code-progress font-awesome-extension font-awesome font-logos hack-extra-glyphs material-design nerd-fonts octicons pomicons power-symbols powerline-extra powerline-symbols seti-ui weather-icons; do
