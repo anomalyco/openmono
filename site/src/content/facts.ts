@@ -9,9 +9,9 @@
  * anomalyco/openmono --json tagName,publishedAt,assets`). The day also dates humans.txt and security.txt, so a
  * build of the same release writes the same files.
  */
-export const release = { version: "1.001", date: "2026-11-28", zipBytes: 112_999_476 }
+export const release = { version: "1.002", date: "2026-12-11", zipBytes: 129_754_250 }
 
-/** The zip's size in whole megabytes (1,000,000 bytes), as the page and the Markdown write it: 113. */
+/** The zip's size in whole megabytes (1,000,000 bytes), as the page and the Markdown write it: 130. */
 export const zipMegabytes = Math.round(release.zipBytes / 1_000_000)
 
 /** The nine weights and their CSS `font-weight`. */
