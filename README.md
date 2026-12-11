@@ -58,7 +58,13 @@ Or copy the files to `~/Library/Fonts`:
 cp ttf/*.ttf ~/Library/Fonts/
 ```
 
-A Homebrew cask is not available yet.
+Or install with [Homebrew](https://brew.sh). Each family is a cask:
+
+```sh
+brew install --cask font-openmono
+brew install --cask font-openmono-nerd
+brew install --cask font-openmono-kinky
+```
 
 ### Linux
 
@@ -66,6 +72,17 @@ A Homebrew cask is not available yet.
 mkdir -p ~/.local/share/fonts/OpenMono
 cp ttf/*.ttf ~/.local/share/fonts/OpenMono/
 fc-cache -f
+```
+
+#### Arch Linux
+
+Each family is a package in the [AUR](https://aur.archlinux.org):
+`ttf-openmono`, `ttf-openmono-nerd` and `ttf-openmono-kinky`. Install them
+with an AUR helper, such as `yay` or `paru`:
+
+```sh
+yay -S ttf-openmono
+paru -S ttf-openmono-nerd
 ```
 
 ### Windows

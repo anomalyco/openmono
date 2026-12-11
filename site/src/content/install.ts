@@ -17,14 +17,15 @@ type Source = { name: string; steps: Record<string, Step>; choices?: boolean }
 
 const string = (text: string) => `<span class="s">"${text}"</span>`
 
-/** The steps for macOS, Windows and Linux, the same for each family but its folder. */
-const desktop = (folder: string) => ({
+/** The steps for macOS, Windows and Linux, the same for each family but its folder and its package names. */
+const desktop = (folder: string, cask: string, aur: string) => ({
   macos: {
     name: "macOS",
     steps: {
       open: { text: "Open the `ttf` folder." },
       select: { text: "Select all the files, then open them in Font Book." },
       install: { text: "Click **Install**. Or copy the files from the Terminal:", code: "cp ttf/*.ttf ~/Library/Fonts/", lang: "sh" },
+      brew: { text: "Or install with Homebrew, without the zip:", code: `brew install --cask ${cask}`, lang: "sh" },
     },
   },
   windows: {
@@ -43,6 +44,7 @@ const desktop = (folder: string) => ({
         code: `mkdir -p ~/.local/share/fonts/${folder}\ncp ttf/*.ttf ~/.local/share/fonts/${folder}/\nfc-cache -f`,
         lang: "sh",
       },
+      arch: { text: "On Arch Linux, install the package from the AUR instead:", code: `yay -S ${aur}`, lang: "sh" },
     },
   },
 })
@@ -99,7 +101,7 @@ export const ligaturesOff =
 /** The source, by family, then by platform and step. */
 export const platforms = {
   openmono: {
-    ...desktop("OpenMono"),
+    ...desktop("OpenMono", "font-openmono", "ttf-openmono"),
     web: web("OpenMono", "OpenMono"),
     editor: editor("OpenMono"),
     terminal: {
@@ -114,7 +116,7 @@ export const platforms = {
     },
   },
   nerd: {
-    ...desktop("OpenMonoNerd"),
+    ...desktop("OpenMonoNerd", "font-openmono-nerd", "ttf-openmono-nerd"),
     terminal: {
       name: "Terminal",
       choices: true,
@@ -125,7 +127,7 @@ export const platforms = {
       },
     },
   },
-  kinky: { ...desktop("OpenMonoKinky"), web: web("OpenMono Kinky", "OpenMonoKinky"), editor: editor("OpenMono Kinky") },
+  kinky: { ...desktop("OpenMonoKinky", "font-openmono-kinky", "ttf-openmono-kinky"), web: web("OpenMono Kinky", "OpenMonoKinky"), editor: editor("OpenMono Kinky") },
 } satisfies Record<Family, Record<string, Source>>
 
 const list = (rows: Record<string, Source>): Platform[] => Object.values(rows).map((row) => ({ ...row, steps: Object.values(row.steps) }))
