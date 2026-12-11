@@ -1,6 +1,6 @@
 cask "font-openmono-nerd" do
-  version "1.001"
-  sha256 "1ce41fc09ec180244ecc1c15d01da2b755fe49128c47964b8a23e7631dc0e667"
+  version "1.002"
+  sha256 "77ecbe3fa29248543b679f8a9dbb16707074343dfe06fb42bd233fb5d11549ea"
 
   url "https://github.com/anomalyco/openmono/releases/download/v#{version}/OpenMonoNerd-#{version}.zip"
   name "OpenMono Nerd"
@@ -15,7 +15,11 @@ cask "font-openmono-nerd" do
   font "OpenMonoNerd-#{version}/ttf/OpenMonoNerd-Bold.ttf"
   font "OpenMonoNerd-#{version}/ttf/OpenMonoNerd-BoldItalic.ttf"
   font "OpenMonoNerd-#{version}/ttf/OpenMonoNerd-Italic.ttf"
+  font "OpenMonoNerd-#{version}/ttf/OpenMonoNerd-Medium.ttf"
+  font "OpenMonoNerd-#{version}/ttf/OpenMonoNerd-MediumItalic.ttf"
   font "OpenMonoNerd-#{version}/ttf/OpenMonoNerd-Regular.ttf"
+  font "OpenMonoNerd-#{version}/ttf/OpenMonoNerd-SemiBold.ttf"
+  font "OpenMonoNerd-#{version}/ttf/OpenMonoNerd-SemiBoldItalic.ttf"
 
   zap :not_required
 end

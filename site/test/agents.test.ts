@@ -328,7 +328,7 @@ describe("llms.txt and the other files", () => {
     expect(fields).toEqual([
       ["Contact", `${site.repo}/security/advisories/new`],
       ["Contact", "mailto:security@anoma.ly"],
-      ["Expires", "2027-05-28T00:00:00.000Z"],
+      ["Expires", "2027-06-11T00:00:00.000Z"],
       ["Preferred-Languages", "en"],
       ["Policy", `${site.repo}/blob/HEAD/SECURITY.md`],
       ["Canonical", `${site.origin}/.well-known/security.txt`],
@@ -339,17 +339,17 @@ describe("llms.txt and the other files", () => {
     // The policy it names is in the repository.
     expect(read("../SECURITY.md")).toContain(`${site.repo}/security/advisories/new`)
     // RFC 9116: Expires is less than a year away (2.5.5), and every other line is a comment or blank.
-    expect(new Date("2027-05-28T00:00:00.000Z").getTime() - new Date(`${release.date}T00:00:00Z`).getTime()).toBeLessThan(366 * 24 * 60 * 60 * 1000)
+    expect(new Date("2027-06-11T00:00:00.000Z").getTime() - new Date(`${release.date}T00:00:00Z`).getTime()).toBeLessThan(366 * 24 * 60 * 60 * 1000)
     for (const line of text.split("\n")) expect(line === "" || line.startsWith("#") || /^[A-Za-z-]+: \S/.test(line)).toBe(true)
     for (const line of text.split("\n")) expect([...line].length).toBeLessThanOrEqual(80)
-    expect(text).toContain("| Expires            | 28 May 2027 ")
+    expect(text).toContain("| Expires            | 11 June 2027")
     // The file is written where the RFC puts it, and served as plain text.
     expect(Object.keys(files())).toContain(".well-known/security.txt")
     for (const file of ["/humans.txt", "/licenses.txt", "/.well-known/security.txt"]) expect(read("public/_headers")).toContain(`${file}\n  ! Content-Type\n  Content-Type: text/plain; charset=utf-8`)
   })
 
   test("humans.txt is dated by the release", () => {
-    expect(humans()).toContain("last updated 28 November 2026")
+    expect(humans()).toContain("last updated 11 December 2026")
   })
 
   test("licenses.txt: every library in the scripts, its version and its license text", () => {
@@ -388,8 +388,8 @@ describe("llms.txt and the other files", () => {
     expect(release.version).toMatch(/^\d+\.\d{3}$/)
     expect(release.date).toMatch(/^\d{4}-\d{2}-\d{2}$/)
     expect(release.zipBytes).toBeGreaterThan(10_000_000)
-    expect(zipMegabytes).toBe(113)
-    expect(page()).toContain("`OpenMonoAll-<version>.zip` (ZIP, 113 MB)")
+    expect(zipMegabytes).toBe(130)
+    expect(page()).toContain("`OpenMonoAll-<version>.zip` (ZIP, 130 MB)")
     expect(source).not.toHaveProperty("top.size")
   })
 
