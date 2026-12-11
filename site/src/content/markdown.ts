@@ -218,7 +218,7 @@ const everyTerminal: Platform = {
 
 const installation = () => [
   `## Install`,
-  `Download the zip and unzip it. Use the files in \`ttf/\` on the desktop and the files in \`woff2/\` on the web. The steps are the same for each family, from its own folder: on Linux, the folder for OpenMono Nerd is \`~/.local/share/fonts/OpenMonoNerd\` and for OpenMono Kinky \`~/.local/share/fonts/OpenMonoKinky\`.`,
+  `Download the zip and unzip it. Use the files in \`ttf/\` on the desktop and the files in \`woff2/\` on the web. The steps are the same for each family, from its own folder: on Linux, the folder for OpenMono Nerd is \`~/.local/share/fonts/OpenMonoNerd\` and for OpenMono Kinky \`~/.local/share/fonts/OpenMonoKinky\`. With Homebrew, their casks are \`font-openmono-nerd\` and \`font-openmono-kinky\`, and in the AUR their packages are \`ttf-openmono-nerd\` and \`ttf-openmono-kinky\`.`,
   ...install.openmono.flatMap((platform) => [
     `### ${platform.name}`,
     steps(platform),
