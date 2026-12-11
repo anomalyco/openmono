@@ -1,0 +1,18 @@
+# Maintainer: Anomaly <https://anoma.ly>
+
+pkgname=ttf-openmono-kinky
+_family=OpenMonoKinky
+pkgver=1.001
+pkgrel=1
+pkgdesc='Monospace font family, OpenMono with eleven alternate letters as the defaults'
+arch=('any')
+url='https://openmono.com'
+license=('OFL-1.1')
+source=("https://github.com/anomalyco/openmono/releases/download/v${pkgver}/${_family}-${pkgver}.zip")
+sha256sums=('b054472f69770da0dc687c1cf8f7cffefff57025dc11235cfee365725578a796')
+
+package() {
+  cd "${_family}-${pkgver}"
+  install -Dm644 -t "${pkgdir}/usr/share/fonts/${pkgname}" ttf/*.ttf
+  install -Dm644 -t "${pkgdir}/usr/share/licenses/${pkgname}" OFL.txt
+}

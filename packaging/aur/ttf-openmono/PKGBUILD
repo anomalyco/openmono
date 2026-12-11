@@ -1,0 +1,18 @@
+# Maintainer: Anomaly <https://anoma.ly>
+
+pkgname=ttf-openmono
+_family=OpenMono
+pkgver=1.001
+pkgrel=1
+pkgdesc='Monospace font family for code and terminals, with code ligatures, in 9 weights and 5 widths'
+arch=('any')
+url='https://openmono.com'
+license=('OFL-1.1')
+source=("https://github.com/anomalyco/openmono/releases/download/v${pkgver}/${_family}-${pkgver}.zip")
+sha256sums=('9432b508cb1e7a839262616e6967c58cdafcf18d1ef6dba46d11ac3695637477')
+
+package() {
+  cd "${_family}-${pkgver}"
+  install -Dm644 -t "${pkgdir}/usr/share/fonts/${pkgname}" ttf/*.ttf
+  install -Dm644 -t "${pkgdir}/usr/share/licenses/${pkgname}" OFL.txt
+}
