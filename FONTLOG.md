@@ -205,6 +205,41 @@ slash and an equals sign side by side, and the same for `->`, `=>`, `<=`,
   from 101 MB to 107 MB, and each OpenMono Nerd file from about 3.3 MB to
   3.5 MB.
 
+### Hinting
+
+From 1.003, the TTF files have TrueType hinting, made by ttfautohint 1.8.4.
+Through 1.002 they had none, and their `gasp` table asked only for smooth
+edges.
+
+- Windows (DirectWrite and GDI) has no autohinter, so it drew 1.002 exactly
+  where the outlines fell. In Windows Terminal at 12 pt (16 px), the
+  x-height is 8.32 pixels, so the tops of the lowercase letters spread over
+  two rows of pixels. The round bottoms of `a c d e o s u` go 8 units below
+  the baseline, so they left light pixels in the row under it, and flat
+  letters such as `t i l m r` left none. These were the dots under some of
+  the letters (#27).
+- The instructions put the baseline, the x-height and the cap height on whole
+  pixels. `gasp` now asks for grid fitting and smooth edges at every size.
+- These characters have no instructions, so that they still fill the cell
+  and join from cell to cell: box drawing, blocks, Braille, the symbols for
+  legacy computing, the private-use characters (the Powerline symbols, the
+  Nerd Fonts icons, the OpenCode logo), and in OpenMono Nerd every icon of
+  the Nerd Fonts patcher. They draw exactly as in 1.002.
+- We measured each style at each size from 9 to 32 pixels, with FreeType's
+  TrueType interpreter. A case is off when a letter that stands on the
+  baseline puts ink under it, or when the top of `x`, `z`, `E` or `H` is not
+  on a pixel edge. Without hinting, every case was off: 2,160 in OpenMono,
+  2,160 in OpenMono Kinky and 192 in OpenMono Nerd. With the 1.003
+  instructions, no case is off. `6` and `9` stay on the lines.
+- On Linux, FreeType with full hinting already used its own autohinter for
+  1.002, and with slight hinting (the default in Ubuntu) it does not use the
+  instructions. macOS does not use hinting. So text there draws as before or
+  almost as before.
+- The WOFF2 files have no hinting, as before.
+- The hinting makes each TTF file larger. The 90 OpenMono files go from
+  112 MB to 143 MB, the 90 OpenMono Kinky files from 110 MB to 140 MB, and
+  each OpenMono Nerd file from about 3.5 MB to 3.8 MB.
+
 ### OpenMono Nerd
 
 OpenMono with the Nerd Fonts icons, made with the Nerd Fonts patcher v3.5.1:
@@ -268,6 +303,16 @@ These eleven alternates are its default shapes:
 OpenMono Kinky has the same features as OpenMono, without `cv01` to `cv04`.
 
 ## Version history
+
+### 1.003 (unreleased)
+
+- The TTF files have TrueType hinting. On Windows the letters now stand on
+  whole pixels: no light dots under the round letters, and sharp tops at the
+  x-height (#27).
+- Box drawing, blocks, the Powerline symbols and the Nerd Fonts icons have no
+  hinting, and draw as in 1.002.
+- Where hinting does not run (macOS, and the WOFF2 files in browsers), every
+  character draws as in 1.002.
 
 ### 1.002 (2026-12)
 
