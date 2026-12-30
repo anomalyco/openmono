@@ -224,7 +224,9 @@ edges.
   and join from cell to cell: box drawing, blocks, Braille, the symbols for
   legacy computing, the private-use characters (the Powerline symbols, the
   Nerd Fonts icons, the OpenCode logo), and in OpenMono Nerd every icon of
-  the Nerd Fonts patcher. They draw exactly as in 1.002.
+  the Nerd Fonts patcher. They draw exactly as in 1.002. Five of the one-cell
+  `∞` drawn again in 1.003 also have no instructions (see "∞ and ∝ in the
+  heaviest narrow styles").
 - We measured each style at each size from 9 to 32 pixels, with FreeType's
   TrueType interpreter. A case is off when a letter that stands on the
   baseline puts ink under it, or when the top of `x`, `z`, `E` or `H` is not
@@ -239,6 +241,67 @@ edges.
 - The hinting makes each TTF file larger. The 90 OpenMono files go from
   112 MB to 143 MB, the 90 OpenMono Kinky files from 110 MB to 140 MB, and
   each OpenMono Nerd file from about 3.5 MB to 3.8 MB.
+
+### ∞ and ∝ in the heaviest narrow styles
+
+Iosevka 34.4.0 draws the one-cell forms of `∞` (U+221E) and `∝` (U+221D)
+wrongly in the heaviest narrow styles: its strokes overlap themselves when
+they are this heavy in a cell this narrow. Through 1.002, OpenMono and
+OpenMono Kinky had these forms as Iosevka drew them, in six styles:
+
+| Style | `∞` | `∝` |
+| --- | --- | --- |
+| ExtraCondensed Black | no outline | in pieces |
+| ExtraCondensed Black Italic | loops run together, no counters | no counter |
+| UltraCondensed ExtraBold | crossing worn thin, lighter than the Bold | in pieces |
+| UltraCondensed ExtraBold Italic | lighter than the Bold | counter too large |
+| UltraCondensed Black | in pieces | in pieces |
+| UltraCondensed Black Italic | no outline | no outline |
+
+- These are the one-cell forms, which the `NWID` feature selects. The
+  default forms are two cells wide, and they were correct in every style.
+  So only text with `NWID` on showed the fault.
+- From 1.003, each of these 12 glyphs is drawn again, in the space that the
+  heaviest lighter weight of the same width and slant (the Bold or
+  ExtraBold) takes. It is not Iosevka's drawing. A smooth centreline (a
+  lying figure eight; for `∝`, its left loop and two arms that turn level at
+  the cut) is swept by a round pen that is a little wider across than up and
+  down, as in the rest of the family.
+- The stroke thins to 75% of itself where the strokes cross, so the
+  crossing reads as one stroke and not as a knot. Iosevka thins its own
+  crossings by the same amount (`CThin` in its `8`). The thinning starts
+  gently far from the crossing and is quicker near it.
+- The tips of the counters are rounded, with a radius of a quarter of the
+  stroke, so no counter ends in a point. The notches above and below the
+  crossing get only a small round, so they stay crisp and add no ink where
+  the strokes meet.
+- The stroke is as heavy as keeps 80% of the lighter weight's counter area.
+  This is about as heavy as these forms can be in a cell this narrow with
+  open counters.
+- In the italics, the centreline is slanted by the italic angle (12°) and
+  then swept by the same pen. So the slanted strokes are as heavy as the
+  upright ones.
+- The tops and bottoms of the loops are exactly where the lighter weight
+  has them.
+- Each outline is a fit of quadratic curves to the drawing, to within 0.6
+  units, with a point at each top, bottom, left and right end. The curves
+  are smooth, with no flat facets and no waves: the pieces are about as long
+  as Iosevka's, and shorter only where the curve turns tightly.
+- Five of these forms in each family have no hinting instructions: `∞` in
+  ExtraCondensed Black, ExtraCondensed Black Italic, UltraCondensed
+  ExtraBold, UltraCondensed ExtraBold Italic and UltraCondensed Black. With
+  hinting, one of their counters filled in at 15, 16 or 17 pixels (FreeType's
+  TrueType interpreter). The other seven forms in each family have hinting.
+- At these sizes the cell is 6 or 7 pixels wide, and each counter of `∞`
+  about 1 pixel. One counter is still about half grey (51% to 53% ink) in
+  three cases: ExtraCondensed Black `∞` at 16 pixels, and UltraCondensed
+  ExtraBold and Black `∞` at 17 pixels. The UltraCondensed Bold `∞`
+  (Iosevka's drawing, with hinting) is at 54% in the same place at 17
+  pixels.
+- The advance stays. No other glyph changes.
+- In UltraCondensed, the ExtraBold and Black forms are the same: both are
+  drawn in the space of the Bold.
+- OpenMono Nerd has no narrow styles, so it did not have the fault.
 
 ### OpenMono Nerd
 
@@ -311,8 +374,12 @@ OpenMono Kinky has the same features as OpenMono, without `cv01` to `cv04`.
   x-height (#27).
 - Box drawing, blocks, the Powerline symbols and the Nerd Fonts icons have no
   hinting, and draw as in 1.002.
+- In OpenMono and OpenMono Kinky, the one-cell forms of `∞` and `∝` (with
+  `NWID` on) are whole again in the heaviest narrow styles: ExtraCondensed
+  Black, UltraCondensed ExtraBold and UltraCondensed Black, upright and
+  italic. In 1.002 they were empty, in pieces or misshapen.
 - Where hinting does not run (macOS, and the WOFF2 files in browsers), every
-  character draws as in 1.002.
+  other character draws as in 1.002.
 
 ### 1.002 (2026-12)
 
